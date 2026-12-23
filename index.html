@@ -6,6 +6,8 @@
   <title>ドット絵エディタ — Pixel Art Studio</title>
   <meta name="description" content="レイヤー・アニメーション・GIF書出・下敷きドット変換・縁どり・線画抽出に対応した、モバイル＆PC向けモダン・ドット絵エディタWebアプリ。" />
   <meta name="theme-color" content="#1a1c21" />
+  <!-- Google AdSense 審査用アカウントメタタグ（取得後にコメント解除して ca-pub-XXXX を設定） -->
+  <!-- <meta name="google-adsense-account" content="ca-pub-XXXXXXXXXXXXXXXX" /> -->
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -98,6 +100,7 @@
           </button>
           <div id="sheet" class="sheet-body"></div>
         </div>
+        <div id="ad-slot-inspector" class="inspector-ad-slot" hidden></div>
         <div id="tabs" class="inspector-tabs" role="tablist"></div>
       </aside>
     </div>
@@ -105,6 +108,11 @@
     <!-- Animation Timeline Footer -->
     <footer class="timeline-footer" aria-label="アニメーションタイムライン">
       <div id="tl" class="timeline-strip"></div>
+      <nav class="site-links" aria-label="サイト情報">
+        <a href="./guide.html">ガイド</a>
+        <a href="./privacy.html">プライバシー</a>
+        <a href="./contact.html">お問い合わせ</a>
+      </nav>
     </footer>
   </div>
 
@@ -116,6 +124,7 @@
         <button id="mx" class="icon-btn" aria-label="閉じる">✕</button>
       </div>
       <div id="mc" class="modal-content"></div>
+      <div id="ad-slot-modal" class="modal-ad-slot" hidden></div>
     </div>
   </div>
 

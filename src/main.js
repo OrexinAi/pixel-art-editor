@@ -1,5 +1,5 @@
 import './styles/main.css';
-import { hooks, isDesktop, state } from './state/store.js';
+import { $, hooks, isDesktop, state } from './state/store.js';
 import { drawCursor, drawOa, drawUl, fit, layout, mkLayer, render } from './engine/canvas.js';
 import { pushHistory, updateHistoryButtons } from './engine/history.js';
 import { drawSr } from './engine/selection.js';
@@ -10,6 +10,7 @@ import { bindStage } from './ui/stage.js';
 import { bindSheetEvents, renderLayerThumbs, renderSheet } from './ui/panels.js';
 import { initChrome, openModal, renderTools, showToast } from './ui/chrome.js';
 import { bindShortcuts, openShortcutsModal } from './ui/shortcuts.js';
+import { mountAdSlot } from './ui/ads.js';
 
 // Wire cross-module hooks
 hooks.render = render;
@@ -54,6 +55,9 @@ function init() {
   fit();
   pushHistory();
   restoreAuto();
+
+  // Safely mount desktop inspector ad slot (no-op unless ADS_CONFIG.enabled is true)
+  mountAdSlot($('#ad-slot-inspector'), 'inspectorBottom', { format: 'rectangle' });
 
   // Register PWA Service Worker
   if ('serviceWorker' in navigator) {

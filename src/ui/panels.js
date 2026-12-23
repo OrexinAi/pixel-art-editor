@@ -610,6 +610,15 @@ function renderSettingsPanel() {
         <button data-a="clr3" class="danger-btn grow">全コマを全消去</button>
       </div>
     </div>
+
+    <div class="panel-section">
+      <div class="section-title">ガイド・サイト情報</div>
+      <div class="info-links-row">
+        <a href="./guide.html">使い方ガイド</a>
+        <a href="./privacy.html">プライバシーポリシー</a>
+        <a href="./contact.html">お問い合わせ</a>
+      </div>
+    </div>
   `;
 }
 

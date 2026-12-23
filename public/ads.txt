@@ -1,0 +1,5 @@
+# Google AdSense ads.txt
+# After setting a custom domain and getting AdSense approval,
+# uncomment the line below and replace pub-XXXXXXXXXXXXXXXX with your Publisher ID.
+#
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

@@ -14,7 +14,7 @@ function showBlobModal(blob, title, subtitle, filename) {
       <a class="download-link" href="${url}" download="${esc(filename)}">ダウンロード (${esc(filename)})</a>
     </div>
   `;
-  hooks.openModal(title, html);
+  hooks.openModal(title, html, { showAd: true });
 }
 
 export function exportSingleImage() {
@@ -84,7 +84,8 @@ export async function exportSequencePng() {
 
   hooks.openModal(
     '連番PNG書き出し',
-    `<p class="hint-text" style="margin:0;text-align:center">連番PNG ${blobs.length}枚 / 各画像をクリックまたは長押しで保存</p><div class="seq-grid">${items}</div>`
+    `<p class="hint-text" style="margin:0;text-align:center">連番PNG ${blobs.length}枚 / 各画像をクリックまたは長押しで保存</p><div class="seq-grid">${items}</div>`,
+    { showAd: true }
   );
 }
 

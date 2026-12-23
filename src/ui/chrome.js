@@ -6,6 +6,7 @@ import { drawSr, selectionActions } from '../engine/selection.js';
 import { autosave, projectName, saveNow, saveSlot } from '../engine/storage.js';
 import { ico } from './icons.js';
 import { openTab, positionMobileSheet, renderSheet } from './panels.js';
+import { mountAdSlot } from './ads.js';
 
 const TOOL_LIST = [
   ['pen', 'ペン', 'B'],
@@ -59,13 +60,22 @@ export function showToast(msg) {
   toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
 }
 
-export function openModal(title, html) {
+export function openModal(title, html, options = {}) {
   const modal = $('#modal');
   const titleEl = $('#modal-title');
   const mc = $('#mc');
+  const adSlot = $('#ad-slot-modal');
   if (!modal || !mc) return;
   if (titleEl) titleEl.textContent = title;
   mc.innerHTML = html;
+  if (adSlot) {
+    if (options.showAd) {
+      mountAdSlot(adSlot, 'exportModal', { format: 'horizontal' });
+    } else {
+      adSlot.hidden = true;
+      adSlot.innerHTML = '';
+    }
+  }
   modal.classList.add('open');
   modal.setAttribute('aria-hidden', 'false');
 }

@@ -25,3 +25,19 @@ npm run dev      # ローカル開発サーバー起動
 npm run build    # 本番ビルド (dist/ に出力)
 npm run preview  # ビルド結果のプレビュー
 ```
+
+## Google AdSense の有効化手順
+
+本アプリには AdSense 審査・導入に向けた準備一式（使い方ガイド `guide.html`、プライバシーポリシー `privacy.html`、お問い合わせ `contact.html`、`public/ads.txt`、`public/robots.txt`、および安全な広告スロット）が組み込まれています。
+
+1. **独自ドメインを設定する**
+   - `github.io` サブドメインでは AdSense 申請ができないため、独自ドメインを取得し、GitHub リポジトリの **Settings → Pages → Custom domain** に設定します。
+2. **`public/ads.txt` と `index.html` の審査用タグを設定する**
+   - [public/ads.txt](public/ads.txt) のコメントを解除し、ご自身の `pub-XXXXXXXXXXXXXXXX` に書き換えます。
+   - 審査時に所有権確認メタタグを求められた場合は、[index.html](index.html) 内の `<meta name="google-adsense-account" ...>` のコメントを解除して設定します。
+3. **広告ユニットを有効化する**
+   - 審査通過後、[src/config/ads.config.js](src/config/ads.config.js) に `client`（`ca-pub-...`）と各スロットIDを設定し、`enabled: true` に変更してプッシュします。
+   - `enabled: false` の間は広告枠は自動で非表示になり、オフライン（PWA）時もエラーなく安全に動作します。
+4. **連絡先を必要に応じて更新する**
+   - メールアドレスや Google フォームを追加したい場合は [contact.html](contact.html) を編集してください。
+

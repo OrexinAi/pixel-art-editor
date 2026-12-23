@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>使い方ガイド — ドット絵エディタ | Pixel Art Studio</title>
+  <meta name="description" content="ドット絵エディタ（Pixel Art Studio）の基本操作、レイヤー合成、GIFアニメーション作成、下敷きドット変換、縁どり、線画抽出、キーボードショートカットの詳しい使い方ガイド。" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="page-header">
+    <div class="page-header-inner">
+      <a class="brand-link" href="./">
+        <img src="./icon.svg" alt="" width="28" height="28" />
+        <span>ドット絵エディタ</span>
+      </a>
+      <nav class="page-nav" aria-label="ページナビゲーション">
+        <a href="./guide.html" class="active">使い方ガイド</a>
+        <a href="./privacy.html">プライバシー</a>
+        <a href="./contact.html">お問い合わせ</a>
+        <a href="./" class="cta-btn">エディタを開く</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <section class="page-hero">
+      <h1>使い方ガイド・機能解説</h1>
+      <p>スマートフォンでもPCでもインストール不要ですぐ描ける、ブラウザ完結型ドット絵・アニメーション制作ツールの完全ガイドです。</p>
+    </section>
+
+    <article class="doc-card">
+      <h2>1. はじめに — 基本的な描画の流れ</h2>
+      <p>エディタを開くと初期状態で <strong>32×32ピクセル</strong> のキャンバスが用意されています。ゲーム用スプライト、SNSアイコン、アニメーションGIFまでブラウザだけで制作できます。</p>
+      <ol>
+        <li><strong>キャンバスサイズを決める</strong>：「設定」タブから幅・高さ（1〜256px）を指定して「新規」または「サイズ変更」を押します。</li>
+        <li><strong>ツールを選んで描く</strong>：ペン・消しゴム・スポイト・塗りつぶし・図形（直線/四角/円）・範囲選択を切り替えて描画します。</li>
+        <li><strong>色とパレットを管理する</strong>：カラーチップから色パネルを開き、HEX/RGB・不透明度・よく使うパレット登録・一括色置換が使えます。</li>
+        <li><strong>書き出す</strong>：右上の「書出」ボタンで拡大倍率（×1〜×16）と形式（PNG/JPG）を選び、ドットが滲まないくっきりした画像を保存できます。</li>
+      </ol>
+    </article>
+
+    <article class="doc-card">
+      <h2>2. 本格制作を支える主要機能</h2>
+      <div class="feature-grid">
+        <div class="feature-item">
+          <strong>レイヤー & 合成モード</strong>
+          <span>線画・塗り・影を分けて管理できます。乗算・スクリーン・加算・オーバーレイなど7種類の合成モードと不透明度調整、下と結合に対応しています。</span>
+        </div>
+        <div class="feature-item">
+          <strong>アニメーション & GIF書出</strong>
+          <span>タイムラインでコマを追加・複製し、オニオンスキンで前後の動きを確認しながら制作できます。2コマの間を自動生成する「中割り補完」や、GIF・スプライトシート・連番PNG書出に対応しています。</span>
+        </div>
+        <div class="feature-item">
+          <strong>下敷きトレース & ドット変換</strong>
+          <span>手元のイラストや写真を下敷きとして読み込み、拡大・回転・透過度を調整できます。「追従モード」でなぞるだけで下敷きの色で塗れたり、ワンタップでパレット変換・階調指定ドット絵に変換できます。</span>
+        </div>
+        <div class="feature-item">
+          <strong>縁どり（アウトライン自動生成）</strong>
+          <span>キャラクターの周囲に上下左右（4方向）または周囲（8方向）の縁どりを自動追加します。指定色だけでなく、内側のピクセル色に合わせて自動で暗くする「色トレス風縁どり」も可能です。</span>
+        </div>
+        <div class="feature-item">
+          <strong>線画抽出</strong>
+          <span>下敷き画像やレイヤーの明度差から1px/2pxの線画レイヤーを自動抽出します。感度スライダーと周囲色モードで自然なドット線画を作成できます。</span>
+        </div>
+        <div class="feature-item">
+          <strong>自動保存 & オフライン対応</strong>
+          <span>作業内容はブラウザ内の IndexedDB に自動保存されるため、誤ってページを閉じても前回状態から復元できます。ホーム画面に追加（PWA）すればオフラインでも利用できます。</span>
+        </div>
+      </div>
+    </article>
+
+    <div class="ad-slot-box" data-ad-slot-key="guidePage" data-ad-format="horizontal" hidden></div>
+
+    <article class="doc-card">
+      <h2>3. PC向けキーボードショートカット</h2>
+      <p>PC環境ではショートカットを使うと制作スピードが大幅に向上します。エディタ内で <kbd>?</kbd> キーを押すと一覧をいつでも確認できます。</p>
+      <table class="kbd-table">
+        <thead>
+          <tr><th>キー操作</th><th>機能</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><kbd>B</kbd> / <kbd>P</kbd></td><td>ペンツール</td></tr>
+          <tr><td><kbd>E</kbd></td><td>消しゴム</td></tr>
+          <tr><td><kbd>I</kbd> / <kbd>Alt</kbd> + クリック</td><td>スポイト / 一時スポイト</td></tr>
+          <tr><td><kbd>G</kbd></td><td>塗りつぶし</td></tr>
+          <tr><td><kbd>L</kbd> / <kbd>R</kbd> / <kbd>O</kbd></td><td>直線 / 四角 / 円</td></tr>
+          <tr><td><kbd>M</kbd></td><td>範囲選択（枠内ドラッグで移動）</td></tr>
+          <tr><td><kbd>[</kbd> / <kbd>]</kbd></td><td>ブラシ太さを変更</td></tr>
+          <tr><td><kbd>Space</kbd> + ドラッグ / 中ドラッグ</td><td>キャンバスの移動（パン）</td></tr>
+          <tr><td>マウスホイール / <kbd>0</kbd> / <kbd>H</kbd></td><td>ズーム / 全体表示 / グリッド切替</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd></td><td>元に戻す / やり直す（最大60手）</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>現在のプロジェクト名でスロット保存</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>X</kbd> / <kbd>V</kbd></td><td>選択範囲のコピー / 切取 / 貼付</td></tr>
+        </tbody>
+      </table>
+    </article>
+
+    <article class="doc-card">
+      <h2>4. よくある質問（FAQ）</h2>
+      <h3>描いたデータはどこに保存されますか？</h3>
+      <p>すべての画像データ・プロジェクトデータは、ご利用中のブラウザ内（IndexedDB）にのみ保存されます。外部サーバーへ勝手に送信・公開されることはありません。別端末へ移行したい場合は「設定」タブの「JSONファイル保存」または「プロジェクトコード出力」をご利用ください。</p>
+
+      <h3>スマートフォンでの拡大縮小・移動方法は？</h3>
+      <p>キャンバス上で2本指ピンチイン・ピンチアウトすると拡大縮小、2本指ドラッグでキャンバス移動ができます。「設定」タブの「2本指ひねりで表示回転」をONにすると、描きやすい角度に回しながら描くことも可能です。</p>
+
+      <h3>商用利用やSNS投稿は可能ですか？</h3>
+      <p>はい、本エディタで作成したドット絵・アニメーション画像の著作権はすべて制作者ご本人に帰属します。ゲーム制作・SNSアイコン・グッズ制作など商用・非商用問わず自由にご利用いただけます。</p>
+    </article>
+  </main>
+
+  <footer class="page-footer">
+    <div class="footer-links">
+      <a href="./">エディタに戻る</a>
+      <a href="./guide.html">使い方ガイド</a>
+      <a href="./privacy.html">プライバシーポリシー</a>
+      <a href="./contact.html">お問い合わせ</a>
+    </div>
+    <div>© ドット絵エディタ — Pixel Art Studio</div>
+  </footer>
+
+  <script type="module" src="/src/pages.js"></script>
+</body>
+</html>
