@@ -41,3 +41,14 @@ npm run preview  # ビルド結果のプレビュー
 4. **連絡先を必要に応じて更新する**
    - メールアドレスや Google フォームを追加したい場合は [contact.html](contact.html) を編集してください。
 
+## SEO / AIO（AI検索最適化）設定
+
+- **URL一括管理**: [site.config.js](site.config.js) の `siteUrl` を変更してビルドすると、全ページの `canonical`・`OGP`・`JSON-LD` および `sitemap.xml`・`robots.txt`・`llms.txt` が自動更新されます。
+- **構造化データ**: `WebApplication` / `WebSite`（トップ）、`HowTo` / `FAQPage`（ガイド）、`BreadcrumbList`（各ページ）を埋め込み済みです。
+- **AI検索クローラー対応**: `llms.txt` の自動生成と `robots.txt` での主要AI検索クローラー許可を設定済みです。
+- **公開後に実施すると効果的な運用ステップ**:
+  1. [Google Search Console](https://search.google.com/search-console) にサイトを登録し、`sitemap.xml` を送信する
+  2. [Bing Webmaster Tools](https://www.bing.com/webmasters) にも登録する（ChatGPT検索のインデックスに有効）
+  3. 独自ドメイン取得後は [site.config.js](site.config.js) の `siteUrl` を更新してプッシュする
+
+

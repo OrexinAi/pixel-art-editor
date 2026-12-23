@@ -3,12 +3,146 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>使い方ガイド — ドット絵エディタ | Pixel Art Studio</title>
-  <meta name="description" content="ドット絵エディタ（Pixel Art Studio）の基本操作、レイヤー合成、GIFアニメーション作成、下敷きドット変換、縁どり、線画抽出、キーボードショートカットの詳しい使い方ガイド。" />
+  <title>ドット絵エディタの使い方ガイド（無料・ブラウザ）| GIF作成・写真ドット変換・縁どり解説</title>
+  <meta name="description" content="無料・登録不要のブラウザ版ドット絵エディタ（Pixel Art Studio）の完全ガイド。スマホ・PCでのドット絵の描き方、写真をドット絵へ自動変換する手順、GIFアニメ・スプライトシート書出、自動縁どり・線画抽出、よくある質問（FAQ）を分かりやすく解説。" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="%SITE_URL%/guide.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ドット絵エディタ — Pixel Art Studio" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:title" content="ドット絵エディタの使い方ガイド | GIF作成・写真ドット変換・縁どり解説" />
+  <meta property="og:description" content="完全無料・インストール不要。スマホ＆PCでドット絵やGIFアニメを作成・写真から自動変換する方法を詳しく解説。" />
+  <meta property="og:url" content="%SITE_URL%/guide.html" />
+  <meta property="og:image" content="%SITE_URL%/ogp.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ドット絵エディタの使い方ガイド（無料・ブラウザ完結）" />
+  <meta name="twitter:description" content="レイヤー合成、GIFアニメ書出、下敷き写真の自動ドット絵変換、自動縁どり、ショートカット一覧とFAQ。" />
+  <meta name="twitter:image" content="%SITE_URL%/ogp.png" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "ドット絵エディタ", "item": "%SITE_URL%/" },
+          { "@type": "ListItem", "position": 2, "name": "使い方ガイド", "item": "%SITE_URL%/guide.html" }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "無料ブラウザ版ドット絵エディタでドット絵・GIFアニメを作成する手順",
+        "description": "インストール不要のドット絵エディタ（Pixel Art Studio）を使い、キャンバス作成から描画・縁どり・GIFやPNG書き出しまで行う手順。",
+        "inLanguage": "ja",
+        "totalTime": "PT5M",
+        "tool": [
+          { "@type": "HowToTool", "name": "ドット絵エディタ（Pixel Art Studio）" }
+        ],
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "キャンバスサイズを設定する",
+            "text": "「設定」タブで幅と高さ（1×1〜256×256px、初期値32×32px）を入力し、「新規」または「サイズ変更」を押します。"
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "レイヤーとツールを使ってドット絵を描く",
+            "text": "ペン・消しゴム・塗りつぶし・図形（直線/四角/円）・スポイトを切り替えて描画します。必要に応じてレイヤーを追加し、線画や影を分けて管理できます。"
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "縁どりや下敷きドット変換で仕上げる",
+            "text": "「縁どり」タブで4方向・8方向の自動アウトラインを追加したり、「下敷き」タブから手元の画像を読み込んでパレット合わせや階調指定で自動ドット絵変換できます。"
+          },
+          {
+            "@type": "HowToStep",
+            "position": 4,
+            "name": "アニメーションをつけてPNG・GIFで書き出す",
+            "text": "下部タイムラインの「＋」でコマを増やし、オニオンスキンや中割り補完で動きをつけます。静止画は右上「書出」からPNG/JPG（×1〜×16倍）、アニメは「アニメ」タブからGIF・スプライトシート・連番PNGで書き出します。"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "ドット絵エディタはスマホでも無料で使えますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "はい、iOS・AndroidのスマートフォンブラウザおよびPC（Windows・macOS）の両方で完全無料・登録不要で使えます。スマホでは2本指ピンチでの拡大縮小や移動、透過ボトムシートなどタッチ操作に最適化されています。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "インストールやアカウント登録は必要ですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不要です。Webページを開くだけですぐに描き始められます。またPWAに対応しているため、スマホの「ホーム画面に追加」やPCブラウザのインストール機能を使えばアプリのようにオフラインでも起動できます。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "GIFアニメーションやゲーム用スプライトシートで書き出せますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "はい。「アニメ」タブからアニメーションGIF（GIF89a）、横並びのスプライトシートPNG、連番PNGを一括書き出しできます。静止画は右上の「書出」から×1〜×16倍の拡大PNGまたはJPGで滲まずに保存できます。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "写真やイラストを自動でドット絵に変換できますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "はい。「下敷き」タブから端末内の画像を読み込み、位置・拡大・回転を調整したうえで「ドット変換してレイヤーに」を押すと、色そのまま・専用パレット合わせ・グレースケール・セピア・階調指定で自動変換できます。なぞると下敷きの色で描ける「追従モード」も搭載しています。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "描いたドット絵や読み込んだ画像はサーバーに送信されますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "いいえ、すべての画像処理・自動保存（IndexedDB）・GIF生成はご利用中のブラウザ内のみで完結します。作品データや下敷き画像が外部サーバーへアップロードされることはありません。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "作成したドット絵の著作権や商用利用はどうなりますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "本エディタで制作したドット絵・アニメーション画像の著作権はすべて制作者ご本人に帰属します。インディーゲーム制作、SNSアイコン、配信素材、グッズ制作など商用・非商用を問わず自由にご利用いただけます。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "オフライン環境でも使えますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "はい、一度ページを読み込んだ後はPWA（Service Worker）キャッシュによりオフラインでも起動・描画・ローカル保存が可能です。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "スマホで作ったプロジェクトをPCへ移行できますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "はい。「設定」タブの「JSONファイル保存」または「プロジェクトコード出力」でレイヤー・全コマ・パレット情報ごと書き出し、別端末の「JSONファイル読込」または「コード読込」からそのまま続きを編集できます。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <header class="page-header">
@@ -28,47 +162,66 @@
 
   <main class="page-main">
     <section class="page-hero">
-      <h1>使い方ガイド・機能解説</h1>
-      <p>スマートフォンでもPCでもインストール不要ですぐ描ける、ブラウザ完結型ドット絵・アニメーション制作ツールの完全ガイドです。</p>
+      <h1>ドット絵エディタ 使い方ガイド・機能解説</h1>
+      <p>スマートフォンでもPCでもインストール不要・完全無料で使える、ブラウザ完結型ドット絵＆GIFアニメーション制作ツール「ドット絵エディタ（Pixel Art Studio）」の仕様・手順・FAQをまとめています。</p>
+    </section>
+
+    <section class="tldr-box" aria-label="概要まとめ">
+      <h2>30秒でわかる「ドット絵エディタ — Pixel Art Studio」</h2>
+      <p><strong>ドット絵エディタ（Pixel Art Studio）</strong>は、登録不要・完全無料で使える日本語ブラウザドット絵制作Webアプリです。すべての描画・変換・GIF生成が端末内で完結するため、プライバシー面も安心です。</p>
+      <ul>
+        <li><strong>対応端末</strong>：iPhone / Android / Windows / macOS（スマホの片手操作・PCショートカット両対応）</li>
+        <li><strong>充実の本格機能</strong>：複数レイヤー＆7種合成モード、オニオンスキン、中割り補完、自動縁どり、線画抽出</li>
+        <li><strong>写真→ドット絵変換</strong>：手元の画像を下敷きにしてパレット合わせ・階調指定でワンタップ変換＆追従トレース</li>
+        <li><strong>多彩な書き出し</strong>：PNG / JPG（最大16倍拡大）、アニメーションGIF、スプライトシート、連番PNG</li>
+      </ul>
     </section>
 
     <article class="doc-card">
-      <h2>1. はじめに — 基本的な描画の流れ</h2>
-      <p>エディタを開くと初期状態で <strong>32×32ピクセル</strong> のキャンバスが用意されています。ゲーム用スプライト、SNSアイコン、アニメーションGIFまでブラウザだけで制作できます。</p>
+      <h2>仕様・対応フォーマット一覧</h2>
+      <table class="kbd-table">
+        <tbody>
+          <tr><th>利用料金・登録</th><td>完全無料・アカウント登録不要・インストール不要</td></tr>
+          <tr><th>対応OS / 環境</th><td>Webブラウザ（iOS / Android / Windows / macOS）・PWAオフライン動作対応</td></tr>
+          <tr><th>キャンバスサイズ</th><td>1×1px 〜 256×256px（初期値 32×32px、制作途中のサイズ変更・90°/180°回転対応）</td></tr>
+          <tr><th>レイヤー機能</th><td>無制限追加・複製・並び替え・下と結合・不透明度・7種合成モード（通常/乗算/スクリーン/加算/オーバーレイ/比較暗/比較明）</td></tr>
+          <tr><th>アニメーション</th><td>タイムライン・FPS/コマ別ms調整・オニオンスキン・2コマ間の中割り自動補完</td></tr>
+          <tr><th>書き出し形式</th><td>PNG / JPG（×1〜×16倍・背景色含有切替）、アニメーションGIF（GIF89a）、スプライトシートPNG、連番PNG</td></tr>
+          <tr><th>アシスト機能</th><td>下敷きトレース（追従モード）、写真ドット絵自動変換、4方向/8方向縁どり、線画自動抽出、色置換</td></tr>
+          <tr><th>保存・バックアップ</th><td>IndexedDB自動保存（復元対応）、名前付き保存スロット、v2互換JSONファイル保存/読込</td></tr>
+          <tr><th>著作権・商用利用</th><td>制作物の著作権は制作者に帰属・商用利用可</td></tr>
+        </tbody>
+      </table>
+    </article>
+
+    <article class="doc-card">
+      <h2>1. 基本的なドット絵の作成手順</h2>
       <ol>
-        <li><strong>キャンバスサイズを決める</strong>：「設定」タブから幅・高さ（1〜256px）を指定して「新規」または「サイズ変更」を押します。</li>
-        <li><strong>ツールを選んで描く</strong>：ペン・消しゴム・スポイト・塗りつぶし・図形（直線/四角/円）・範囲選択を切り替えて描画します。</li>
-        <li><strong>色とパレットを管理する</strong>：カラーチップから色パネルを開き、HEX/RGB・不透明度・よく使うパレット登録・一括色置換が使えます。</li>
-        <li><strong>書き出す</strong>：右上の「書出」ボタンで拡大倍率（×1〜×16）と形式（PNG/JPG）を選び、ドットが滲まないくっきりした画像を保存できます。</li>
+        <li><strong>キャンバスサイズを決める</strong>：「設定」タブから幅・高さ（1〜256px）を指定して「新規」または「サイズ変更」を押します。ゲームキャラクターなら <code>16×16</code>〜<code>32×32</code>、アイコンやイラストなら <code>64×64</code>〜<code>128×128</code> が定番です。</li>
+        <li><strong>ツールとレイヤーを使って描く</strong>：ペン・消しゴム・スポイト・塗りつぶし・図形（直線/四角/円）・範囲選択を切り替えて描画します。「レイヤー」タブで線画・塗り・影を分けると修正が圧倒的に楽になります。</li>
+        <li><strong>色とパレットを管理する</strong>：カラーチップから色パネルを開き、HEX/RGB数値入力・不透明度・パレット登録・一括「色置換」が利用できます。</li>
+        <li><strong>拡大してくっきり書き出す</strong>：右上の「書出」ボタンで拡大倍率（×1〜×16）とPNG/JPGを選ぶと、ピクセルの輪郭がぼやけない高品質な画像として保存できます。</li>
       </ol>
     </article>
 
     <article class="doc-card">
-      <h2>2. 本格制作を支える主要機能</h2>
+      <h2>2. 目的別の活用ガイド（写真変換・GIF・縁どり）</h2>
       <div class="feature-grid">
         <div class="feature-item">
-          <strong>レイヤー & 合成モード</strong>
-          <span>線画・塗り・影を分けて管理できます。乗算・スクリーン・加算・オーバーレイなど7種類の合成モードと不透明度調整、下と結合に対応しています。</span>
+          <strong>写真をドット絵へ自動変換する</strong>
+          <span>「下敷き」タブで写真やイラストを読み込み、スライダーやドラッグで位置合わせ後、「ドット変換してレイヤーに」を押すだけ。専用変換パレット・グレースケール・セピア・階調（4〜32階調）を選べます。</span>
         </div>
         <div class="feature-item">
-          <strong>アニメーション & GIF書出</strong>
-          <span>タイムラインでコマを追加・複製し、オニオンスキンで前後の動きを確認しながら制作できます。2コマの間を自動生成する「中割り補完」や、GIF・スプライトシート・連番PNG書出に対応しています。</span>
+          <strong>GIFアニメ＆スプライトを作る</strong>
+          <span>下部タイムラインの「＋」または「アニメ」タブの「複製」でコマを追加し、オニオンスキンで前後の位置を見ながら動かします。2コマ間を自動補完する「中割り補完」も使え、GIF・スプライトシート・連番PNGで出力できます。</span>
         </div>
         <div class="feature-item">
-          <strong>下敷きトレース & ドット変換</strong>
-          <span>手元のイラストや写真を下敷きとして読み込み、拡大・回転・透過度を調整できます。「追従モード」でなぞるだけで下敷きの色で塗れたり、ワンタップでパレット変換・階調指定ドット絵に変換できます。</span>
+          <strong>自動縁どりでキャラを際立たせる</strong>
+          <span>「縁どり」タブで上下左右（4方向）または周囲（8方向）を選び実行すると、透明部分に自動でアウトラインを生成します。「内側を暗く」を選べば、自然な色トレス風の縁どりもワンタップです。</span>
         </div>
         <div class="feature-item">
-          <strong>縁どり（アウトライン自動生成）</strong>
-          <span>キャラクターの周囲に上下左右（4方向）または周囲（8方向）の縁どりを自動追加します。指定色だけでなく、内側のピクセル色に合わせて自動で暗くする「色トレス風縁どり」も可能です。</span>
-        </div>
-        <div class="feature-item">
-          <strong>線画抽出</strong>
-          <span>下敷き画像やレイヤーの明度差から1px/2pxの線画レイヤーを自動抽出します。感度スライダーと周囲色モードで自然なドット線画を作成できます。</span>
-        </div>
-        <div class="feature-item">
-          <strong>自動保存 & オフライン対応</strong>
-          <span>作業内容はブラウザ内の IndexedDB に自動保存されるため、誤ってページを閉じても前回状態から復元できます。ホーム画面に追加（PWA）すればオフラインでも利用できます。</span>
+          <strong>下敷き・絵から線画を自動抽出</strong>
+          <span>「線画」タブで元画像（下敷き・全レイヤー・選択層）と感度・太さ（1px/2px）・色（黒/描画色/指定色/周囲色）を指定すると、新しい線画レイヤーを自動作成します。</span>
         </div>
       </div>
     </article>
@@ -76,8 +229,8 @@
     <div class="ad-slot-box" data-ad-slot-key="guidePage" data-ad-format="horizontal" hidden></div>
 
     <article class="doc-card">
-      <h2>3. PC向けキーボードショートカット</h2>
-      <p>PC環境ではショートカットを使うと制作スピードが大幅に向上します。エディタ内で <kbd>?</kbd> キーを押すと一覧をいつでも確認できます。</p>
+      <h2>3. PC向けキーボードショートカット一覧</h2>
+      <p>PC環境ではショートカットを活用すると制作スピードが大きく向上します。エディタ内で <kbd>?</kbd> キーを押すとショートカット一覧をいつでも表示できます。</p>
       <table class="kbd-table">
         <thead>
           <tr><th>キー操作</th><th>機能</th></tr>
@@ -101,14 +254,46 @@
 
     <article class="doc-card">
       <h2>4. よくある質問（FAQ）</h2>
-      <h3>描いたデータはどこに保存されますか？</h3>
-      <p>すべての画像データ・プロジェクトデータは、ご利用中のブラウザ内（IndexedDB）にのみ保存されます。外部サーバーへ勝手に送信・公開されることはありません。別端末へ移行したい場合は「設定」タブの「JSONファイル保存」または「プロジェクトコード出力」をご利用ください。</p>
 
-      <h3>スマートフォンでの拡大縮小・移動方法は？</h3>
-      <p>キャンバス上で2本指ピンチイン・ピンチアウトすると拡大縮小、2本指ドラッグでキャンバス移動ができます。「設定」タブの「2本指ひねりで表示回転」をONにすると、描きやすい角度に回しながら描くことも可能です。</p>
+      <div class="faq-item">
+        <h3>ドット絵エディタはスマホでも無料で使えますか？</h3>
+        <p>はい、iOS・AndroidのスマートフォンブラウザおよびPC（Windows・macOS）の両方で完全無料・登録不要で使えます。スマホでは2本指ピンチでの拡大縮小や移動、透過ボトムシートなどタッチ操作に最適化されています。</p>
+      </div>
 
-      <h3>商用利用やSNS投稿は可能ですか？</h3>
-      <p>はい、本エディタで作成したドット絵・アニメーション画像の著作権はすべて制作者ご本人に帰属します。ゲーム制作・SNSアイコン・グッズ制作など商用・非商用問わず自由にご利用いただけます。</p>
+      <div class="faq-item">
+        <h3>インストールやアカウント登録は必要ですか？</h3>
+        <p>不要です。Webページを開くだけですぐに描き始められます。またPWAに対応しているため、スマホの「ホーム画面に追加」やPCブラウザのインストール機能を使えばアプリのようにオフラインでも起動できます。</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>GIFアニメーションやゲーム用スプライトシートで書き出せますか？</h3>
+        <p>はい。「アニメ」タブからアニメーションGIF（GIF89a）、横並びのスプライトシートPNG、連番PNGを一括書き出しできます。静止画は右上の「書出」から×1〜×16倍の拡大PNGまたはJPGで滲まずに保存できます。</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>写真やイラストを自動でドット絵に変換できますか？</h3>
+        <p>はい。「下敷き」タブから端末内の画像を読み込み、位置・拡大・回転を調整したうえで「ドット変換してレイヤーに」を押すと、色そのまま・専用パレット合わせ・グレースケール・セピア・階調指定で自動変換できます。なぞると下敷きの色で描ける「追従モード」も搭載しています。</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>描いたドット絵や読み込んだ画像はサーバーに送信されますか？</h3>
+        <p>いいえ、すべての画像処理・自動保存（IndexedDB）・GIF生成はご利用中のブラウザ内のみで完結します。作品データや下敷き画像が外部サーバーへアップロードされることはありません。</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>作成したドット絵の著作権や商用利用はどうなりますか？</h3>
+        <p>本エディタで制作したドット絵・アニメーション画像の著作権はすべて制作者ご本人に帰属します。インディーゲーム制作、SNSアイコン、配信素材、グッズ制作など商用・非商用を問わず自由にご利用いただけます。</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>オフライン環境でも使えますか？</h3>
+        <p>はい、一度ページを読み込んだ後はPWA（Service Worker）キャッシュによりオフラインでも起動・描画・ローカル保存が可能です。</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>スマホで作ったプロジェクトをPCへ移行できますか？</h3>
+        <p>はい。「設定」タブの「JSONファイル保存」または「プロジェクトコード出力」でレイヤー・全コマ・パレット情報ごと書き出し、別端末の「JSONファイル読込」または「コード読込」からそのまま続きを編集できます。</p>
+      </div>
     </article>
   </main>
 

@@ -3,8 +3,23 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
-  <title>ドット絵エディタ — Pixel Art Studio</title>
-  <meta name="description" content="レイヤー・アニメーション・GIF書出・下敷きドット変換・縁どり・線画抽出に対応した、モバイル＆PC向けモダン・ドット絵エディタWebアプリ。" />
+  <title>ドット絵エディタ（無料・登録不要）| ブラウザでGIFアニメ・写真ドット変換・縁どり対応</title>
+  <meta name="description" content="インストール不要・完全無料で使えるモバイル＆PC対応ドット絵エディタ。レイヤー合成、オニオンスキン、GIFアニメーション書出、スプライトシート、下敷き写真のドット絵自動変換、縁どり、線画抽出、オフライン自動保存（PWA）までブラウザだけで完結。" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="%SITE_URL%/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ドット絵エディタ — Pixel Art Studio" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:title" content="ドット絵エディタ（無料・登録不要）| ブラウザでGIFアニメ・写真ドット変換" />
+  <meta property="og:description" content="スマホ＆PC対応のブラウザ完結型ドット絵エディタ。レイヤー、GIFアニメ、写真ドット変換、自動縁どり、線画抽出、オフライン保存（PWA）に対応。" />
+  <meta property="og:url" content="%SITE_URL%/" />
+  <meta property="og:image" content="%SITE_URL%/ogp.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ドット絵エディタ — Pixel Art Studio（無料Webアプリ）" />
+  <meta name="twitter:description" content="インストール不要・完全無料。レイヤー・GIF書出・写真ドット変換・縁どり・線画抽出に対応したスマホ＆PC向けドット絵エディタ。" />
+  <meta name="twitter:image" content="%SITE_URL%/ogp.png" />
   <meta name="theme-color" content="#1a1c21" />
   <!-- Google AdSense 審査用アカウントメタタグ（取得後にコメント解除して ca-pub-XXXX を設定） -->
   <!-- <meta name="google-adsense-account" content="ca-pub-XXXXXXXXXXXXXXXX" /> -->
@@ -13,6 +28,55 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "%SITE_URL%/#website",
+        "url": "%SITE_URL%/",
+        "name": "ドット絵エディタ — Pixel Art Studio",
+        "inLanguage": "ja",
+        "description": "スマホ＆PC対応・完全無料のブラウザ完結型ドット絵＆GIFアニメーション制作Webアプリ"
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "%SITE_URL%/#webapp",
+        "name": "ドット絵エディタ — Pixel Art Studio",
+        "alternateName": ["ドット絵エディタ", "Pixel Art Studio", "ブラウザドット絵メーカー"],
+        "url": "%SITE_URL%/",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Web, iOS, Android, Windows, macOS",
+        "browserRequirements": "Requires HTML5 Canvas and JavaScript",
+        "inLanguage": "ja",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "JPY"
+        },
+        "image": "%SITE_URL%/ogp.png",
+        "screenshot": "%SITE_URL%/ogp.png",
+        "description": "インストール不要・登録不要で使える日本語ドット絵エディタ。レイヤー合成、オニオンスキン、中割り補完、GIFアニメーション・スプライトシート・連番PNG書出、下敷き画像の自動ドット絵変換、4方向/8方向縁どり、線画抽出、IndexedDB自動保存およびPWAオフライン動作に対応。",
+        "featureList": [
+          "ペン・消しゴム・スポイト・塗りつぶし・図形（直線/四角/円）・範囲選択",
+          "複数レイヤーと7種類の合成モード（通常・乗算・スクリーン・加算・オーバーレイ・比較暗・比較明）",
+          "アニメーション制作（タイムライン・オニオンスキン・中割り自動補完）",
+          "PNG / JPG / アニメーションGIF / スプライトシート / 連番PNG書き出し",
+          "下敷きトレース（追従モード）とワンタップ自動ドット絵変換・専用パレット",
+          "自動縁どり（4方向/8方向・指定色/内側暗色化）と線画自動抽出",
+          "ブラウザ内IndexedDB自動保存・v2 JSONプロジェクト保存・PWAオフライン対応"
+        ],
+        "author": {
+          "@type": "Person",
+          "name": "OrexinAi",
+          "url": "https://github.com/OrexinAi"
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -130,6 +194,14 @@
 
   <!-- Toast notification -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div style="padding:24px;max-width:720px;margin:0 auto;color:#f1f3f7;font-family:sans-serif">
+      <h2>ドット絵エディタ — Pixel Art Studio（JavaScriptを有効にしてください）</h2>
+      <p>完全無料・インストール不要のブラウザ完結型ドット絵＆GIFアニメーション制作Webアプリです。レイヤー合成、オニオンスキン、GIF・スプライトシート書出、下敷き写真の自動ドット絵変換、自動縁どり、線画抽出に対応しています。</p>
+      <p><a href="./guide.html">使い方ガイドを見る</a> / <a href="./privacy.html">プライバシーポリシー</a> / <a href="./contact.html">お問い合わせ</a></p>
+    </div>
+  </noscript>
 
   <script type="module" src="/src/main.js"></script>
 </body>
