@@ -12,7 +12,7 @@ import {
 import { fit, layout, rotView, stepZoom } from '../engine/canvas.js';
 import { exportSingleImage } from '../engine/export.js';
 import { redo, undo } from '../engine/history.js';
-import { drawSr, selectionActions } from '../engine/selection.js';
+import { commitSelection, drawSr, selectionActions } from '../engine/selection.js';
 import { autosave, projectName, saveNow, saveSlot } from '../engine/storage.js';
 import { ico } from './icons.js';
 import { openTab, positionMobileSheet, renderSheet } from './panels.js';
@@ -492,7 +492,13 @@ export function initChrome(openShortcutsModal) {
     }
 
     if (b.dataset.k) {
-      state.tool = b.dataset.k === 'shape' ? state.shp : b.dataset.k;
+      const nextTool = b.dataset.k === 'shape' ? state.shp : b.dataset.k;
+      if (state.tool === 'sel' && nextTool !== 'sel') {
+        commitSelection();
+        const st = $('#stage');
+        if (st) st.style.cursor = '';
+      }
+      state.tool = nextTool;
       renderTools();
       drawSr();
     }

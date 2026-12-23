@@ -1,7 +1,7 @@
 import { $, state, hooks, clampCell, activeTab, recordRecentColor } from '../state/store.js';
 import { drawCursor, drawOa, drawUl, layout, render, zoomAt } from '../engine/canvas.js';
 import { erasePlot, flood, line, pick, plot, shape } from '../engine/drawing.js';
-import { selCancel, selDown, selMove, selUp } from '../engine/selection.js';
+import { inSr, selCancel, selDown, selMove, selUp } from '../engine/selection.js';
 
 export let spacePanning = false;
 
@@ -113,12 +113,15 @@ export function bindStage() {
       }
 
       const c = cell(e);
-      if (!inBounds(c) && state.tool !== 'pick') return;
 
       if (state.tool === 'sel') {
-        selDown(c);
+        if (inSr(c) || inBounds(c) || state.sr) {
+          selDown(c);
+        }
         return;
       }
+
+      if (!inBounds(c) && state.tool !== 'pick') return;
 
       if (state.tool === 'pick') {
         if (inBounds(c)) pick(c.x, c.y, true);
@@ -175,6 +178,11 @@ export function bindStage() {
     if (e.pointerType === 'mouse' && !ptrs.size) {
       const c = cell(e);
       state.hoverCell = inBounds(c) ? c : null;
+      if (state.tool === 'sel' && !spacePanning) {
+        stage.style.cursor = inSr(c) ? 'move' : 'crosshair';
+      } else {
+        stage.style.cursor = '';
+      }
       drawCursor();
       return;
     }

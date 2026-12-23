@@ -26,7 +26,7 @@ import {
 } from '../engine/effects.js';
 import { exportGif, exportSequencePng, exportSpriteSheet } from '../engine/export.js';
 import { newFrame, selectFrame } from '../engine/animation.js';
-import { drawSr, selectionActions } from '../engine/selection.js';
+import { commitSelection, drawSr, selectionActions } from '../engine/selection.js';
 import {
   deleteSlot,
   downloadProjectJson,
@@ -1374,6 +1374,7 @@ export function bindSheetEvents() {
     }
     if (a === 'sel') {
       if (!Number.isNaN(i)) {
+        commitSelection();
         state.cur = i;
         renderSheet();
       }
@@ -1382,9 +1383,11 @@ export function bindSheetEvents() {
 
     // Layer manipulation
     if (a === 'ladd') {
+      commitSelection();
       state.layers.splice(state.cur + 1, 0, mkLayer('レイヤー' + (state.layers.length + 1)));
       state.cur++;
     } else if (a === 'ldup') {
+      commitSelection();
       const n = mkLayer(l.name + 'コピー');
       n.op = l.op;
       n.blend = l.blend;
@@ -1392,18 +1395,21 @@ export function bindSheetEvents() {
       state.layers.splice(state.cur + 1, 0, n);
       state.cur++;
     } else if (a === 'lup' && state.cur < state.layers.length - 1) {
+      commitSelection();
       [state.layers[state.cur], state.layers[state.cur + 1]] = [
         state.layers[state.cur + 1],
         state.layers[state.cur],
       ];
       state.cur++;
     } else if (a === 'ldn' && state.cur > 0) {
+      commitSelection();
       [state.layers[state.cur], state.layers[state.cur - 1]] = [
         state.layers[state.cur - 1],
         state.layers[state.cur],
       ];
       state.cur--;
     } else if (a === 'lmg' && state.cur > 0) {
+      commitSelection();
       const d = state.layers[state.cur - 1];
       d.x.globalAlpha = l.op;
       d.x.globalCompositeOperation = BLEND_OPS[l.blend] || 'source-over';
@@ -1413,9 +1419,11 @@ export function bindSheetEvents() {
       state.layers.splice(state.cur, 1);
       state.cur--;
     } else if (a === 'ldel' && state.layers.length > 1) {
+      commitSelection();
       state.layers.splice(state.cur, 1);
       state.cur = Math.min(state.cur, state.layers.length - 1);
     } else if (a === 'new' || a === 'rsz') {
+      commitSelection();
       const w = Math.min(256, Math.max(1, +$('#nw').value || 32));
       const h = Math.min(256, Math.max(1, +$('#nh').value || 32));
       const olds = state.fr;

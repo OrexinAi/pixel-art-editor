@@ -37,6 +37,9 @@ export function updateHistoryButtons() {
 
 export function restoreSnap(s) {
   hooks.stop();
+  state.selFloat = null;
+  state.sm = null;
+  state.sd = null;
   state.W = s.W;
   state.H = s.H;
   state.cur = s.cur;
@@ -45,6 +48,7 @@ export function restoreSnap(s) {
   state.layers = state.fr[state.fi].layers;
   hooks.render();
   hooks.layout();
+  hooks.drawSr();
   hooks.tl();
   if (activeTab()) hooks.sheet();
   hooks.autosave();

@@ -1,5 +1,6 @@
 import { $, state, hooks, activeTab } from '../state/store.js';
 import { mkLayer } from './canvas.js';
+import { commitSelection } from './selection.js';
 import { ico } from '../ui/icons.js';
 
 export function newFrame(copyCurrent) {
@@ -23,6 +24,7 @@ export function stopAnim() {
 }
 
 export function selectFrame(k) {
+  commitSelection();
   state.fi = k;
   state.ipa = k + 1;
   state.ipb = Math.min(k + 2, state.fr.length);

@@ -219,6 +219,7 @@ export const state = {
   sr: null,
   sm: null,
   sd: null,
+  selFloat: null,
   clip: null,
 
   // Preview window

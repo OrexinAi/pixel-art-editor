@@ -558,9 +558,19 @@ input[type="file"]::file-selector-button {
 #sr {
   position: absolute;
   pointer-events: none;
-  border: 2px dashed #3b82f6;
-  background: rgba(59, 130, 246, 0.10);
+  border: 2px dashed var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
   display: none;
+}
+
+#sr.floating {
+  border: 2px dashed var(--studio);
+  background: color-mix(in srgb, var(--studio) 10%, transparent);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+
+#sr.moving {
+  border-style: solid;
 }
 
 /* Canvas HUD */

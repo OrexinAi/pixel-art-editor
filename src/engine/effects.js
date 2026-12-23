@@ -325,6 +325,7 @@ export function rotateAllCanvas(mode) {
   }));
 
   state.layers = state.fr[state.fi].layers;
+  state.selFloat = null;
   state.sr = null;
   state.oa = null;
   hooks.drawSr();

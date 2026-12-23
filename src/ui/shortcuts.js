@@ -1,7 +1,7 @@
 import { $, SHAPES, SIZE_OPTIONS, activeTab, hooks, state, swapColors } from '../state/store.js';
 import { fit, layout, stepZoom } from '../engine/canvas.js';
 import { redo, undo } from '../engine/history.js';
-import { drawSr, selectionActions } from '../engine/selection.js';
+import { commitSelection, drawSr, nudgeSelection, selectionActions } from '../engine/selection.js';
 import { projectName, saveSlot } from '../engine/storage.js';
 import { setSpacePanning } from './stage.js';
 import { closeModal, openModal } from './chrome.js';
@@ -15,6 +15,8 @@ const SHORTCUTS = [
   ['G', '塗りつぶし'],
   ['L / R / O', '直線 / 四角 / 円'],
   ['M', '範囲選択'],
+  ['↑ ↓ ← →', '選択範囲を1px移動'],
+  ['Enter / Esc', '選択を確定 / 解除'],
   ['[ / ]', 'ブラシサイズ変更'],
   ['Space + ドラッグ', 'キャンバス移動'],
   ['ホイール / + -', 'ズーム'],
@@ -24,7 +26,6 @@ const SHORTCUTS = [
   ['Ctrl + Shift + Z', 'やり直す'],
   ['Ctrl + S', 'プロジェクト保存'],
   ['Ctrl + C / X / V', 'コピー / 切取 / 貼付'],
-  ['Esc', 'モーダル閉じる / 選択解除'],
 ];
 
 export function openShortcutsModal() {
@@ -128,42 +129,49 @@ export function bindShortcuts() {
       return;
     }
 
+    const switchTool = (next) => {
+      if (state.tool === 'sel' && next !== 'sel') {
+        commitSelection();
+        const st = $('#stage');
+        if (st) st.style.cursor = '';
+      }
+      state.tool = next;
+      hooks.tools();
+      drawSr();
+    };
+
     const k = e.key.toLowerCase();
     if (k === 'b' || k === 'p') {
-      state.tool = 'pen';
-      hooks.tools();
-      drawSr();
+      switchTool('pen');
     } else if (k === 'e') {
-      state.tool = 'eraser';
-      hooks.tools();
-      drawSr();
+      switchTool('eraser');
     } else if (k === 'i') {
-      state.tool = 'pick';
-      hooks.tools();
-      drawSr();
+      switchTool('pick');
     } else if (k === 'g') {
-      state.tool = 'fill';
-      hooks.tools();
-      drawSr();
+      switchTool('fill');
     } else if (k === 'l') {
       state.shp = 'line';
-      state.tool = 'line';
-      hooks.tools();
-      drawSr();
+      switchTool('line');
     } else if (k === 'r') {
       state.shp = 'rect';
-      state.tool = 'rect';
-      hooks.tools();
-      drawSr();
+      switchTool('rect');
     } else if (k === 'o') {
       state.shp = 'ell';
-      state.tool = 'ell';
-      hooks.tools();
-      drawSr();
+      switchTool('ell');
     } else if (k === 'm') {
-      state.tool = 'sel';
-      hooks.tools();
-      drawSr();
+      switchTool('sel');
+    } else if (e.key === 'ArrowUp' && nudgeSelection(0, -1)) {
+      e.preventDefault();
+    } else if (e.key === 'ArrowDown' && nudgeSelection(0, 1)) {
+      e.preventDefault();
+    } else if (e.key === 'ArrowLeft' && nudgeSelection(-1, 0)) {
+      e.preventDefault();
+    } else if (e.key === 'ArrowRight' && nudgeSelection(1, 0)) {
+      e.preventDefault();
+    } else if (e.key === 'Enter' && state.tool === 'sel' && state.selFloat) {
+      e.preventDefault();
+      commitSelection();
+      hooks.toast('移動を確定しました');
     } else if (k === 'x') {
       swapColors();
       hooks.tools();
