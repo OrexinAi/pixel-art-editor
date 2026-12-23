@@ -1,5 +1,5 @@
-import { $, SHAPES, SIZE_OPTIONS, state, hooks } from '../state/store.js';
-import { fit, layout } from '../engine/canvas.js';
+import { $, SHAPES, SIZE_OPTIONS, activeTab, hooks, state, swapColors } from '../state/store.js';
+import { fit, layout, stepZoom } from '../engine/canvas.js';
 import { redo, undo } from '../engine/history.js';
 import { drawSr, selectionActions } from '../engine/selection.js';
 import { projectName, saveSlot } from '../engine/storage.js';
@@ -9,14 +9,15 @@ import { closeModal, openModal } from './chrome.js';
 const SHORTCUTS = [
   ['B / P', 'ペン'],
   ['E', '消しゴム'],
-  ['I', 'スポイト'],
-  ['Alt + Click', '一時スポイト'],
+  ['右クリック', 'クイック消しゴム（PC）'],
+  ['I / Alt+クリック', 'スポイト / 一時スポイト'],
+  ['X', 'メイン色とサブ色を入替'],
   ['G', '塗りつぶし'],
   ['L / R / O', '直線 / 四角 / 円'],
   ['M', '範囲選択'],
   ['[ / ]', 'ブラシサイズ変更'],
   ['Space + ドラッグ', 'キャンバス移動'],
-  ['ホイール', 'ズーム'],
+  ['ホイール / + -', 'ズーム'],
   ['0', '全体表示'],
   ['H', 'グリッド表示切替'],
   ['Ctrl + Z', '元に戻す'],
@@ -55,6 +56,18 @@ export function bindShortcuts() {
     if (e.key === 'Escape') {
       if ($('#modal')?.classList.contains('open')) {
         closeModal();
+        return;
+      }
+      if (state.oPick) {
+        state.oPick = false;
+        hooks.modeBanner();
+        hooks.sheet();
+        return;
+      }
+      if (state.ulEdit) {
+        state.ulEdit = false;
+        hooks.modeBanner();
+        hooks.sheet();
         return;
       }
       if (state.sr) {
@@ -151,10 +164,19 @@ export function bindShortcuts() {
       state.tool = 'sel';
       hooks.tools();
       drawSr();
+    } else if (k === 'x') {
+      swapColors();
+      hooks.tools();
+      if (activeTab() === 'col') hooks.sheet();
+      hooks.toast(`色を入替: ${state.color.toUpperCase()}`);
     } else if (k === '[') {
       adjustBrushSize(-1);
     } else if (k === ']') {
       adjustBrushSize(1);
+    } else if (e.key === '+' || e.key === '=') {
+      stepZoom(1.25);
+    } else if (e.key === '-') {
+      stepZoom(0.8);
     } else if (k === 'h') {
       state.grid = !state.grid;
       $('#gt')?.classList.toggle('on', state.grid);

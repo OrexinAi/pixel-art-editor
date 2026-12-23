@@ -31,6 +31,12 @@ const ICONS = {
   help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 .8c0 1.7-2.5 2-2.5 3.7"/><circle cx="12" cy="17" r=".8" fill="currentColor"/>',
   sidebar: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/>',
   onion: '<circle cx="9.5" cy="12" r="5.5" stroke-dasharray="2.5 2"/><circle cx="14.5" cy="12" r="5.5"/>',
+  zoomIn: '<path d="M12 6v12M6 12h12"/>',
+  zoomOut: '<path d="M6 12h12"/>',
+  swap: '<path d="M7 10l-3-3 3-3M4 7h11a4 4 0 014 4"/><path d="M17 14l3 3-3 3M20 17H9a4 4 0 01-4-4"/>',
+  lineShape: '<path d="M5 19L19 5"/>',
+  rectShape: '<rect x="5" y="5" width="14" height="14" rx="1"/>',
+  ellShape: '<circle cx="12" cy="12" r="7"/>',
 };
 
 export const ico = (name) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] || ''}</svg>`;

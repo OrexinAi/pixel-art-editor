@@ -155,7 +155,7 @@ export function fit() {
   const desktop = window.innerWidth >= 960;
   const padX = desktop ? 64 : 24;
   const padTop = desktop ? 64 : 60;
-  const padBottom = desktop ? 44 : 112;
+  const padBottom = desktop ? 64 : 112;
   const availW = Math.max(32, r.width - padX * 2);
   const availH = Math.max(32, r.height - padTop - padBottom);
   state.zoom = Math.max(1, Math.min(64, Math.floor(Math.min(availW / bw, availH / bh))));
@@ -175,6 +175,14 @@ export function zoomAt(sx, sy, nz) {
   state.ox = sx - state.zoom * (qx * c - qy * s) - (state.W * state.zoom) / 2;
   state.oy = sy - state.zoom * (qx * s + qy * c) - (state.H * state.zoom) / 2;
   layout();
+}
+
+export function stepZoom(factor) {
+  const stage = $('#stage');
+  if (!stage) return;
+  const r = stage.getBoundingClientRect();
+  const next = Math.min(64, Math.max(1, state.zoom * factor));
+  zoomAt(r.width / 2, r.height / 2, next);
 }
 
 export function rotView(deltaRad) {

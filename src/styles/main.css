@@ -594,10 +594,15 @@ input[type="file"]::file-selector-button {
   background: var(--surface-3);
 }
 
-.hud-btn.on {
+.hud-btn.on,
+.hud-btn.on:hover:not(:disabled) {
   background: var(--accent-soft);
-  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 42%, transparent);
   color: var(--accent);
+}
+
+.hud-btn.on:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
 }
 
 /* Contextual Tool Strip (hidden on mobile where tools bar holds inline controls) */
@@ -1609,6 +1614,16 @@ kbd {
 }
 
 @media (min-width: 960px) {
+  .tool-context {
+    max-width: calc(100% - 24px);
+  }
+
+  .canvas-hud {
+    top: auto;
+    bottom: 10px;
+    left: 10px;
+  }
+
   .inspector-ad-slot {
     display: block;
     order: 3;
@@ -1627,4 +1642,341 @@ kbd {
     border-left: 1px solid var(--border);
     flex: none;
   }
+
+  .tool-subbar {
+    display: none !important;
+  }
+
+  .tools-list {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 7px;
+    gap: 6px;
+  }
+
+  .dual-color-widget {
+    width: 48px;
+    height: 44px;
+    margin-bottom: 4px;
+  }
+}
+
+/* ==========================================================================
+   Human-Friendly 1-Tap Controls, Dual Color, Mode Banner & Mobile No-Scroll
+   ========================================================================== */
+
+/* Mobile: fit all 6 tools + dual color widget on screen without horizontal scroll */
+@media (max-width: 959px) {
+  .tools-list {
+    display: grid;
+    grid-template-columns: 44px repeat(6, minmax(0, 1fr));
+    gap: 4px;
+    padding: 5px 6px;
+    overflow: visible;
+  }
+
+  .tool-btn {
+    min-width: 0;
+    min-height: 44px;
+    padding: 3px 2px;
+    font-size: 9.5px;
+  }
+
+  .tool-btn .ic {
+    width: 17px;
+    height: 17px;
+  }
+
+  .canvas-hud {
+    max-width: calc(100% - 20px);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .canvas-hud::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hud-zoom {
+    padding: 0 3px;
+    font-size: 11px;
+  }
+
+  .hud-btn {
+    min-width: 28px;
+    min-height: 28px;
+    padding: 0 4px;
+  }
+}
+
+/* Mobile slim 1-tap subbar above main tools */
+.tool-subbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tool-subbar::-webkit-scrollbar {
+  display: none;
+}
+
+.tool-subbar:empty {
+  display: none;
+}
+
+/* Dual Main / Sub Color Swatch Widget */
+.dual-color-widget {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  flex: none;
+}
+
+.main-color-btn,
+.sub-color-btn {
+  position: absolute;
+  min-width: 0;
+  min-height: 0;
+  padding: 2px;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong);
+  background: repeating-conic-gradient(var(--checker-a) 0 25%, var(--checker-b) 0 50%) 0 0 / 8px 8px;
+}
+
+.main-color-btn {
+  top: 0;
+  left: 0;
+  width: 30px;
+  height: 30px;
+  z-index: 2;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.sub-color-btn {
+  right: 0;
+  bottom: 0;
+  width: 24px;
+  height: 24px;
+  z-index: 1;
+}
+
+.sub-color-btn:hover {
+  z-index: 3;
+}
+
+/* 1-tap Context Pill Controls */
+.ctx-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+}
+
+.ctx-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ctx-sep {
+  width: 1px;
+  height: 20px;
+  background: var(--border-strong);
+  flex: none;
+}
+
+.pill-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 2px;
+  flex: none;
+}
+
+.tool-subbar .pill-strip {
+  background: var(--surface);
+}
+
+.pill-btn {
+  min-width: 28px;
+  min-height: 26px;
+  padding: 0 7px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  font-size: 11.5px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.pill-btn .ic {
+  width: 14px;
+  height: 14px;
+}
+
+.pill-btn:hover {
+  background: var(--surface-3);
+  color: var(--text);
+}
+
+.pill-btn.on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.pill-btn.studio-on {
+  background: var(--studio);
+  border-color: var(--studio);
+  color: #111318;
+}
+
+/* Quick Recent Color Swatches */
+.quick-swatches {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+}
+
+.qsw {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  min-height: 22px;
+  padding: 0;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18);
+  flex: none;
+}
+
+.qsw:hover {
+  transform: scale(1.14);
+}
+
+.qsw.on {
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent);
+}
+
+.dock-recent {
+  display: none !important;
+}
+
+@media (min-width: 960px) {
+  .dock-recent {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    display: grid !important;
+    grid-template-columns: repeat(2, 22px);
+    gap: 5px;
+    justify-content: center;
+  }
+}
+
+/* Active Special Mode Exit Banner */
+.mode-banner {
+  position: absolute;
+  top: 56px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 8;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 10px 5px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--studio) 18%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--studio) 55%, transparent);
+  box-shadow: var(--shadow-md);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  max-width: calc(100% - 24px);
+  white-space: nowrap;
+}
+
+.mode-banner[hidden] {
+  display: none !important;
+}
+
+.mode-banner .mode-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--studio);
+  flex: none;
+}
+
+.mode-banner button {
+  min-height: 26px;
+  padding: 0 10px;
+  font-size: 11.5px;
+  border-radius: 999px;
+  background: var(--studio);
+  border-color: var(--studio);
+  color: #111318;
+  font-weight: 700;
+}
+
+/* Preset Chips (Canvas Sizes & Palettes) */
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+
+.preset-chip {
+  min-height: 28px;
+  padding: 0 9px;
+  font-size: 11.5px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.preset-chip:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+.preset-chip.on {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.section-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.section-header-bar .section-title {
+  margin: 0;
+}
+
+.add-layer-cta {
+  min-height: 30px;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 700;
 }

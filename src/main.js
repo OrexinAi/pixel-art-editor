@@ -8,7 +8,7 @@ import { bindTimeline, renderTimeline, stopAnim } from './engine/animation.js';
 import { bindPreviewWindow, pvRef, pvRender } from './ui/preview.js';
 import { bindStage } from './ui/stage.js';
 import { bindSheetEvents, renderLayerThumbs, renderSheet } from './ui/panels.js';
-import { initChrome, openModal, renderTools, showToast } from './ui/chrome.js';
+import { initChrome, openModal, renderModeBanner, renderTools, showToast } from './ui/chrome.js';
 import { bindShortcuts, openShortcutsModal } from './ui/shortcuts.js';
 import { mountAdSlot } from './ui/ads.js';
 
@@ -26,6 +26,7 @@ hooks.drawUl = drawUl;
 hooks.drawSr = drawSr;
 hooks.drawOa = drawOa;
 hooks.drawCursor = drawCursor;
+hooks.modeBanner = renderModeBanner;
 hooks.autosave = autosave;
 hooks.push = pushHistory;
 hooks.stop = stopAnim;

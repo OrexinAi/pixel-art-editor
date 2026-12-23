@@ -1,5 +1,13 @@
-import { state, hooks, hex2rgb, h2, rgba, sizeOf, activeTab } from '../state/store.js';
+import { state, hooks, hex2rgb, h2, rgba, sizeOf, activeTab, recordRecentColor } from '../state/store.js';
 import { comp, ulPix } from './canvas.js';
+
+export function erasePlot(x, y) {
+  const l = state.layers[state.cur];
+  const s = state.szE;
+  const x0 = x - (s >> 1);
+  const y0 = y - (s >> 1);
+  l.x.clearRect(x0, y0, s, s);
+}
 
 export function plot(x, y) {
   const l = state.layers[state.cur];
@@ -128,6 +136,7 @@ export function pick(x, y, switchToPen = true) {
   if (!d[3]) return;
   state.color = '#' + h2(d[0]) + h2(d[1]) + h2(d[2]);
   state.alpha = +(d[3] / 255).toFixed(2);
+  recordRecentColor(state.color);
   if (switchToPen) state.tool = 'pen';
   hooks.tools();
   if (activeTab() === 'col') hooks.sheet();

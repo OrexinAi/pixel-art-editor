@@ -2,6 +2,8 @@ import {
   $,
   BLEND_NAMES,
   BLEND_OPS,
+  CANVAS_PRESETS,
+  PALETTE_PRESETS,
   PREVIEW_BGS,
   activeTab,
   esc,
@@ -9,7 +11,9 @@ import {
   hex2rgb,
   hooks,
   isDesktop,
+  recordRecentColor,
   state,
+  swapColors,
 } from '../state/store.js';
 import { applyBg, comp, drawOa, drawUl, fit, layout, mkLayer, render, rotView } from '../engine/canvas.js';
 import {
@@ -77,12 +81,11 @@ function renderColorPanel() {
   const v = hex2rgb(state.color);
   return `
     <div class="panel-section">
-      <div class="section-title">描画色 & パレット</div>
+      <div class="section-title">描画色 & サブ色</div>
       <div class="row">
         <input type="color" id="cp" value="${state.color}" aria-label="カラーピッカー" />
         <input type="text" id="hx" class="grow" value="${state.color}" aria-label="HEXカラー" style="font-family:var(--font-mono)" />
-        <button data-a="padd">＋登録</button>
-        <button data-a="pdel" class="${state.delMode ? 'danger-btn' : ''}">削除</button>
+        <button data-a="cswap" title="サブ色(${state.subColor})と入替 (X)">${ico('swap')}入替</button>
       </div>
       <div class="row">
         ${['R', 'G', 'B']
@@ -96,6 +99,34 @@ function renderColorPanel() {
         <span class="row-label">不透明度</span>
         <input type="range" id="al" min="0" max="1" step="0.01" value="${state.alpha}" />
         <span id="alv" class="row-val">${Math.round(state.alpha * 100)}%</span>
+      </div>
+      ${
+        state.recentColors.length
+          ? `<div class="row" style="margin-top:4px"><span class="row-label">最近の色</span><div class="quick-swatches">${state.recentColors
+              .map(
+                (c) =>
+                  `<button type="button" class="qsw ${c.toLowerCase() === state.color.toLowerCase() ? 'on' : ''}" data-a="rcol" data-c="${c}" style="background:${c}" title="${c.toUpperCase()}"></button>`
+              )
+              .join('')}</div></div>`
+          : ''
+      }
+    </div>
+
+    <div class="panel-section">
+      <div class="section-header-bar">
+        <div class="section-title">パレット (${state.pal.length}色)</div>
+        <div style="display:flex;gap:5px">
+          <button data-a="padd" style="min-height:28px;padding:0 8px;font-size:11.5px">＋登録</button>
+          <button data-a="pdel" class="${state.delMode ? 'danger-btn' : ''}" style="min-height:28px;padding:0 8px;font-size:11.5px">削除</button>
+        </div>
+      </div>
+      <div class="chip-row" aria-label="パレットプリセット">
+        ${Object.entries(PALETTE_PRESETS)
+          .map(
+            ([key, preset]) =>
+              `<button type="button" class="preset-chip" data-a="ppre" data-k="${key}">${preset.name}</button>`
+          )
+          .join('')}
       </div>
       <div class="sw ${state.delMode ? 'del-mode' : ''}">
         ${state.pal
@@ -182,9 +213,9 @@ function renderLayersPanel() {
 
   return `
     <div class="panel-section">
-      <div class="section-title">
-        <span>レイヤー</span>
-        <span class="mono-pill">${state.fi + 1}/${state.fr.length}コマ · ${state.layers.length}枚</span>
+      <div class="section-header-bar">
+        <div class="section-title">レイヤー (${state.layers.length}枚 · ${state.fi + 1}/${state.fr.length}コマ)</div>
+        <button data-a="ladd" class="on add-layer-cta">＋ レイヤー追加</button>
       </div>
       <div class="layer-card" style="background:var(--surface)">
         <div class="layer-header" style="cursor:default">
@@ -512,6 +543,12 @@ function renderSettingsPanel() {
   return `
     <div class="panel-section">
       <div class="section-title">キャンバスサイズ (1〜256px)</div>
+      <div class="chip-row" aria-label="定番サイズプリセット">
+        ${CANVAS_PRESETS.map(
+          (n) =>
+            `<button type="button" class="preset-chip ${state.W === n && state.H === n ? 'on' : ''}" data-a="cpre" data-sz="${n}">${n}×${n}</button>`
+        ).join('')}
+      </div>
       <div class="row">
         <input type="number" id="nw" value="${state.W}" min="1" max="256" aria-label="幅" />
         <span>×</span>
@@ -758,6 +795,7 @@ export function bindSheetEvents() {
     },
     ue() {
       state.ulEdit = !state.ulEdit;
+      hooks.modeBanner();
       renderSheet();
     },
     udl() {
@@ -765,12 +803,14 @@ export function bindSheetEvents() {
       state.ulc = null;
       state.ulEdit = false;
       drawUl();
+      hooks.modeBanner();
       hooks.autosave();
       renderSheet();
     },
     ufo() {
       state.follow = !state.follow;
       hooks.tools();
+      hooks.modeBanner();
       renderSheet();
     },
     ucv: convertUnderlayToLayer,
@@ -806,6 +846,7 @@ export function bindSheetEvents() {
     },
     opk() {
       state.oPick = !state.oPick;
+      hooks.modeBanner();
       renderSheet();
     },
     oall() {
@@ -877,6 +918,8 @@ export function bindSheetEvents() {
     pvv() {
       state.pvHide = !state.pvHide;
       $('#pv').style.display = state.pvHide ? 'none' : '';
+      const btn = $('#pv-toggle');
+      if (btn) btn.classList.toggle('on', !state.pvHide);
       renderSheet();
     },
     pvp() {
@@ -1264,10 +1307,43 @@ export function bindSheetEvents() {
     const i = +b.dataset.i;
     const l = state.layers[state.cur];
 
+    if (a === 'cswap') {
+      swapColors();
+      hooks.tools();
+      renderSheet();
+      return;
+    }
+    if (a === 'rcol') {
+      state.color = b.dataset.c;
+      recordRecentColor(state.color);
+      hooks.tools();
+      renderSheet();
+      return;
+    }
+    if (a === 'ppre') {
+      const preset = PALETTE_PRESETS[b.dataset.k];
+      if (preset) {
+        state.pal = [...preset.colors];
+        hooks.autosave();
+        renderSheet();
+        hooks.toast(`パレット「${preset.name}」を適用しました`);
+      }
+      return;
+    }
+    if (a === 'cpre') {
+      const sz = +b.dataset.sz;
+      const nw = $('#nw');
+      const nh = $('#nh');
+      if (nw) nw.value = sz;
+      if (nh) nh.value = sz;
+      hooks.toast(`サイズ ${sz}×${sz} を入力しました（「新規」または「サイズ変更」で適用）`);
+      return;
+    }
     if (a === 'pal') {
       if (state.delMode) state.pal.splice(i, 1);
       else {
         state.color = state.pal[i];
+        recordRecentColor(state.color);
         hooks.tools();
       }
       renderSheet();

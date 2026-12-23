@@ -1,6 +1,6 @@
-import { $, state, hooks, clampCell, activeTab } from '../state/store.js';
+import { $, state, hooks, clampCell, activeTab, recordRecentColor } from '../state/store.js';
 import { drawCursor, drawOa, drawUl, layout, render, zoomAt } from '../engine/canvas.js';
-import { flood, line, pick, plot, shape } from '../engine/drawing.js';
+import { erasePlot, flood, line, pick, plot, shape } from '../engine/drawing.js';
 import { selCancel, selDown, selMove, selUp } from '../engine/selection.js';
 
 export let spacePanning = false;
@@ -15,12 +15,20 @@ export function bindStage() {
   const stage = $('#stage');
   const ptrs = new Map();
   let drawing = false;
+  let quickErasing = false;
   let sn = null;
   let st0 = null;
   let last = null;
   let gesture = null;
   let ulDrag = null;
   let panDrag = null;
+
+  // Disable browser right-click menu on canvas so PC right-click works as Quick Eraser
+  stage.addEventListener('contextmenu', (e) => {
+    if (!e.target.closest('#info, #pv, #tool-context, #mode-banner')) {
+      e.preventDefault();
+    }
+  });
 
   const rel = (e) => {
     const r = stage.getBoundingClientRect();
@@ -54,13 +62,28 @@ export function bindStage() {
   }
 
   stage.addEventListener('pointerdown', (e) => {
-    if (e.target.closest('#info, #pv, #tool-context') || state.timer) return;
+    if (e.target.closest('#info, #pv, #tool-context, #mode-banner') || state.timer) return;
 
     // Desktop Space+drag or Middle-mouse drag to pan
     if (e.button === 1 || (spacePanning && e.button === 0)) {
       e.preventDefault();
       stage.setPointerCapture(e.pointerId);
       panDrag = { x: e.clientX, y: e.clientY, ox: state.ox, oy: state.oy };
+      return;
+    }
+
+    // PC Right-click = Quick Eraser (without switching tools)
+    if (e.button === 2 && e.pointerType === 'mouse' && !state.oPick && !state.ulEdit) {
+      const c = cell(e);
+      if (!inBounds(c)) return;
+      stage.setPointerCapture(e.pointerId);
+      ptrs.set(e.pointerId, rel(e));
+      sn = state.layers[state.cur].x.getImageData(0, 0, state.W, state.H);
+      last = c;
+      quickErasing = true;
+      drawing = true;
+      erasePlot(c.x, c.y);
+      render();
       return;
     }
 
@@ -103,15 +126,25 @@ export function bindStage() {
       }
 
       if (state.tool === 'fill') {
+        const before = state.recentColors[0];
+        recordRecentColor(state.color);
+        if (before !== state.recentColors[0]) hooks.tools();
         flood(c.x, c.y);
         render();
         hooks.push();
         return;
       }
 
+      if (state.tool !== 'eraser' && !(state.follow && state.ul)) {
+        const before = state.recentColors[0];
+        recordRecentColor(state.color);
+        if (before !== state.recentColors[0]) hooks.tools();
+      }
+
       sn = state.layers[state.cur].x.getImageData(0, 0, state.W, state.H);
       st0 = c;
       last = c;
+      quickErasing = false;
       drawing = true;
       if (state.tool === 'pen' || state.tool === 'eraser') {
         plot(c.x, c.y);
@@ -124,6 +157,7 @@ export function bindStage() {
       if (drawing) {
         state.layers[state.cur].x.putImageData(sn, 0, 0);
         drawing = false;
+        quickErasing = false;
         render();
       }
       gesture = gestureState();
@@ -206,7 +240,12 @@ export function bindStage() {
 
     if (drawing && ptrs.size === 1) {
       const c = cell(e);
-      if (state.tool === 'pen' || state.tool === 'eraser') {
+      if (quickErasing) {
+        line(last.x, last.y, c.x, c.y, (x, y) => {
+          if (x >= 0 && y >= 0 && x < state.W && y < state.H) erasePlot(x, y);
+        });
+        last = c;
+      } else if (state.tool === 'pen' || state.tool === 'eraser') {
         line(last.x, last.y, c.x, c.y, (x, y) => {
           if (x >= 0 && y >= 0 && x < state.W && y < state.H) plot(x, y);
         });
@@ -235,12 +274,14 @@ export function bindStage() {
       if (state.oS) {
         state.oS = null;
         state.oPick = false;
+        hooks.modeBanner();
         if (activeTab() === 'ol') hooks.sheet();
       }
     }
 
     if (drawing && ptrs.size === 0) {
       drawing = false;
+      quickErasing = false;
       hooks.push();
     }
 

@@ -40,6 +40,41 @@ export const DEFAULT_PALETTE = [
   '#29adff', '#83769c', '#ff77a8', '#ffccaa',
 ];
 
+export const PALETTE_PRESETS = {
+  pico8: {
+    name: 'PICO-8',
+    colors: [...DEFAULT_PALETTE],
+  },
+  pastel: {
+    name: 'パステル',
+    colors: [
+      '#2d2a3e', '#5c5470', '#ffffff', '#fff5e4',
+      '#ffb3c6', '#ff8fab', '#ffc8a2', '#ffe599',
+      '#b8f2e6', '#8ecae6', '#a8dadc', '#cdb4db',
+      '#9bf6ff', '#caffbf', '#ffd6a5', '#ffadad',
+    ],
+  },
+  retroGb: {
+    name: 'レトロGB',
+    colors: ['#0f380f', '#306230', '#8bac0f', '#9bbc0f', '#071821', '#306850', '#86c06c', '#e0f8cf'],
+  },
+  waModern: {
+    name: '和モダン',
+    colors: [
+      '#1c1c1c', '#3d3b40', '#f7f4eb', '#e8dfd1',
+      '#b83b5e', '#d9534f', '#e07a5f', '#f2cc8f',
+      '#81b29a', '#2a6f68', '#264653', '#3d5a80',
+      '#6d597a', '#b56576', '#e5989b', '#c9ada7',
+    ],
+  },
+  mono: {
+    name: 'モノクロ',
+    colors: ['#000000', '#1c1c1c', '#383838', '#555555', '#717171', '#8e8e8e', '#aaaaaa', '#c6c6c6', '#e3e3e3', '#ffffff'],
+  },
+};
+
+export const CANVAS_PRESETS = [16, 24, 32, 48, 64, 128];
+
 export const PREVIEW_BGS = [
   ['repeating-conic-gradient(var(--checker-a) 0 25%, var(--checker-b) 0 50%) 0 0/12px 12px', '市松'],
   ['#ffffff', '白'],
@@ -101,6 +136,8 @@ export const state = {
   szE: 1,
   szS: 1,
   color: '#000000',
+  subColor: '#ffffff',
+  recentColors: ['#000000', '#ff004d', '#29adff', '#00e436', '#ffa300', '#fff1e8'],
   alpha: 1,
   fillShape: false,
   delMode: false,
@@ -218,6 +255,20 @@ export function activeTab() {
   return isDesktop() ? (state.tab || state.desktopTab || 'lay') : state.tab;
 }
 
+export function recordRecentColor(hex) {
+  if (!hex || !/^#[0-9a-f]{6}$/i.test(hex)) return;
+  const norm = hex.toLowerCase();
+  if (state.recentColors[0] === norm) return;
+  state.recentColors = [norm, ...state.recentColors.filter((c) => c !== norm)].slice(0, 8);
+}
+
+export function swapColors() {
+  const prev = state.color;
+  state.color = state.subColor;
+  state.subColor = prev;
+  recordRecentColor(state.color);
+}
+
 /**
  * Cross-module UI callbacks registered during initialization
  */
@@ -235,6 +286,7 @@ export const hooks = {
   drawSr: () => {},
   drawOa: () => {},
   drawCursor: () => {},
+  modeBanner: () => {},
   autosave: () => {},
   push: () => {},
   stop: () => {},
