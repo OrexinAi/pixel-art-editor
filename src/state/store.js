@@ -1,0 +1,244 @@
+export const $ = (sel) => document.querySelector(sel);
+
+export const esc = (str) =>
+  String(str ?? '').replace(/[&<>"]/g, (c) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+  }[c]));
+
+export const BLEND_OPS = {
+  normal: 'source-over',
+  multiply: 'multiply',
+  screen: 'screen',
+  add: 'lighter',
+  overlay: 'overlay',
+  darken: 'darken',
+  lighten: 'lighten',
+};
+
+export const BLEND_NAMES = {
+  normal: '通常',
+  multiply: '乗算',
+  screen: 'スクリーン',
+  add: '加算',
+  overlay: 'オーバーレイ',
+  darken: '比較(暗)',
+  lighten: '比較(明)',
+};
+
+export const SHAPES = ['line', 'rect', 'ell'];
+export const SIZE_OPTIONS = [1, 2, 3, 4, 6, 8, 12, 16];
+export const N4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+export const N8 = [...N4, [1, 1], [1, -1], [-1, 1], [-1, -1]];
+
+export const DEFAULT_PALETTE = [
+  '#000000', '#1d2b53', '#7e2553', '#008751',
+  '#ab5236', '#5f574f', '#c2c3c7', '#fff1e8',
+  '#ff004d', '#ffa300', '#ffec27', '#00e436',
+  '#29adff', '#83769c', '#ff77a8', '#ffccaa',
+];
+
+export const PREVIEW_BGS = [
+  ['repeating-conic-gradient(var(--checker-a) 0 25%, var(--checker-b) 0 50%) 0 0/12px 12px', '市松'],
+  ['#ffffff', '白'],
+  ['#000000', '黒'],
+  ['#7f7f7f', '灰'],
+];
+
+const lerp3 = (a, b, t) => a.map((v, i) => Math.round(v + ((b[i] - v) * t) / 255));
+
+export const TONE_PRESETS = {
+  gray: (Y) => [Math.round(Y), Math.round(Y), Math.round(Y)],
+  sepia: (Y) => lerp3([44, 26, 10], [250, 232, 196], Y),
+  blue: (Y) => lerp3([8, 16, 64], [190, 215, 255], Y),
+  green: (Y) => lerp3([6, 40, 12], [190, 255, 190], Y),
+};
+
+export const hex2rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+export const h2 = (n) => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, '0');
+
+let savedMo = 84;
+try {
+  const v = parseInt(localStorage.getItem('dotmo'), 10);
+  if (v >= 30 && v <= 100) savedMo = v;
+} catch {
+  // ignore storage errors
+}
+
+let savedTheme = 'auto';
+try {
+  const t = localStorage.getItem('dottheme');
+  if (t === 'dark' || t === 'light' || t === 'auto') savedTheme = t;
+} catch {
+  // ignore
+}
+
+export const state = {
+  // Canvas dimensions & frames
+  W: 32,
+  H: 32,
+  fr: [],
+  fi: 0,
+  layers: [],
+  cur: 0,
+
+  // Animation
+  onion: false,
+  onP: 0.3,
+  onN: 0.2,
+  fps: 8,
+  timer: null,
+  ipa: 1,
+  ipb: 2,
+  expAnimScale: 4,
+
+  // Tools & drawing
+  tool: 'pen',
+  shp: 'rect',
+  szP: 1,
+  szE: 1,
+  szS: 1,
+  color: '#000000',
+  alpha: 1,
+  fillShape: false,
+  delMode: false,
+  pal: [...DEFAULT_PALETTE],
+
+  // Color replace
+  rf: '#000000',
+  rt: '#ffffff',
+  rsLayer: true,
+
+  // Viewport
+  zoom: 10,
+  ox: 0,
+  oy: 0,
+  rot: 0,
+  rotTw: false,
+  grid: true,
+  hoverCell: null,
+
+  // Canvas background
+  bgMode: 'check',
+  bgCol: '#ffffff',
+  bgExp: false,
+
+  // Export settings
+  expScale: 8,
+  expFormat: 'png',
+
+  // History
+  hist: [],
+  hi: -1,
+
+  // UI & Inspector
+  tab: null,
+  desktopTab: 'lay',
+  inspectorCollapsed: false,
+  mo: savedMo,
+  theme: savedTheme,
+
+  // Underlay (Reference Image)
+  ul: null,
+  ulEdit: false,
+  follow: false,
+  ucm: '0',
+  ucl: '0',
+  ulc: null,
+  upal: [...DEFAULT_PALETTE],
+  upcol: '#000000',
+  upDel: false,
+
+  // Outline
+  olScope: 'layer',
+  olNb: 4,
+  olAuto: false,
+  oc: '#000000',
+  olDark: 0.5,
+  oa: null,
+  oPick: false,
+  oS: null,
+
+  // Line art
+  lnSrc: 'all',
+  lnT: 20,
+  lnW: 1,
+  lnMode: 'black',
+  lnCol: '#000000',
+  lnDark: 0.5,
+
+  // Selection
+  sr: null,
+  sm: null,
+  sd: null,
+  clip: null,
+
+  // Preview window
+  pvHide: false,
+  pvS: 0,
+  pvB: 0,
+  pvWd: 0,
+  pvHt: 0,
+  pvCur: 1,
+  pt: null,
+  pf: 0,
+
+  // Persistence flags
+  ready: false,
+  autosaveTimer: null,
+};
+
+export function rgba() {
+  const [r, g, b] = hex2rgb(state.color);
+  return `rgba(${r},${g},${b},${state.alpha})`;
+}
+
+export function sizeOf() {
+  if (state.tool === 'eraser') return state.szE;
+  if (SHAPES.includes(state.tool)) {
+    return state.fillShape && state.tool !== 'line' ? 1 : state.szS;
+  }
+  return state.szP;
+}
+
+export function clampCell(c) {
+  return {
+    x: Math.max(0, Math.min(state.W - 1, c.x)),
+    y: Math.max(0, Math.min(state.H - 1, c.y)),
+  };
+}
+
+export function isDesktop() {
+  return window.innerWidth >= 960;
+}
+
+export function activeTab() {
+  return isDesktop() ? (state.tab || state.desktopTab || 'lay') : state.tab;
+}
+
+/**
+ * Cross-module UI callbacks registered during initialization
+ */
+export const hooks = {
+  render: () => {},
+  layout: () => {},
+  fit: () => {},
+  tools: () => {},
+  tl: () => {},
+  sheet: () => {},
+  thumbs: () => {},
+  pvRender: () => {},
+  pvRef: () => {},
+  drawUl: () => {},
+  drawSr: () => {},
+  drawOa: () => {},
+  drawCursor: () => {},
+  autosave: () => {},
+  push: () => {},
+  stop: () => {},
+  updateHistoryButtons: () => {},
+  toast: () => {},
+  openModal: () => {},
+};
