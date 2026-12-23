@@ -4,8 +4,8 @@
   "description": "レイヤー・アニメーション・GIF書出・下敷きドット変換・縁どり・線画抽出を備えたモバイル＆PC対応ドット絵エディタ",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#121316",
-  "theme_color": "#1a1c21",
+  "background_color": "#141311",
+  "theme_color": "#1d1b18",
   "lang": "ja",
   "icons": [
     {

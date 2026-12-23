@@ -41,6 +41,24 @@ export const DEFAULT_PALETTE = [
 ];
 
 export const PALETTE_PRESETS = {
+  waModern: {
+    name: '和モダン',
+    colors: [
+      '#1c1b19', '#433d38', '#f6f2e8', '#e5dccb',
+      '#c94236', '#d86c52', '#d99b26', '#ecc979',
+      '#6b9e78', '#2f6d61', '#264653', '#355c8a',
+      '#6c587c', '#b46277', '#dfa1a1', '#b79f8a',
+    ],
+  },
+  ukiyoe: {
+    name: '浮世絵',
+    colors: [
+      '#1a1817', '#4a433d', '#f2ead8', '#d9ccb0',
+      '#b8382e', '#d96b43', '#d69f3a', '#e8ca74',
+      '#24486b', '#386f99', '#6ca0b8', '#4f7c6a',
+      '#7a9a6e', '#7b4f67', '#a66b52', '#8f8474',
+    ],
+  },
   pico8: {
     name: 'PICO-8',
     colors: [...DEFAULT_PALETTE],
@@ -58,17 +76,8 @@ export const PALETTE_PRESETS = {
     name: 'レトロGB',
     colors: ['#0f380f', '#306230', '#8bac0f', '#9bbc0f', '#071821', '#306850', '#86c06c', '#e0f8cf'],
   },
-  waModern: {
-    name: '和モダン',
-    colors: [
-      '#1c1c1c', '#3d3b40', '#f7f4eb', '#e8dfd1',
-      '#b83b5e', '#d9534f', '#e07a5f', '#f2cc8f',
-      '#81b29a', '#2a6f68', '#264653', '#3d5a80',
-      '#6d597a', '#b56576', '#e5989b', '#c9ada7',
-    ],
-  },
   mono: {
-    name: 'モノクロ',
+    name: '墨・モノクロ',
     colors: ['#000000', '#1c1c1c', '#383838', '#555555', '#717171', '#8e8e8e', '#aaaaaa', '#c6c6c6', '#e3e3e3', '#ffffff'],
   },
 };
