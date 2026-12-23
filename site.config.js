@@ -7,8 +7,8 @@
  */
 export const SITE_CONFIG = {
   siteUrl: 'https://orexinai.github.io/pixel-art-editor',
-  siteName: 'ドット絵エディタ — Pixel Art Studio',
-  shortName: 'ドット絵エディタ',
+  siteName: 'さむらいどっと',
+  shortName: 'さむらいどっと',
   author: 'OrexinAi',
   repoUrl: 'https://github.com/OrexinAi/pixel-art-editor',
   locale: 'ja_JP',

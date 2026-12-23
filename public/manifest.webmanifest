@@ -1,7 +1,7 @@
 {
-  "name": "ドット絵エディタ — Pixel Studio",
-  "short_name": "ドット絵エディタ",
-  "description": "レイヤー・アニメーション・GIF書出・下敷きドット変換・縁どり・線画抽出を備えたモバイル＆PC対応ドット絵エディタ",
+  "name": "さむらいどっと — 無料ドット絵エディタ",
+  "short_name": "さむらいどっと",
+  "description": "レイヤー・アニメーション・GIF書出・下敷きドット変換・縁どり・線画抽出を備えた和モダン・ドット絵エディタ",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#141311",
