@@ -1,14 +1,31 @@
 import { $, esc, state, hooks, activeTab } from '../state/store.js';
 import { mkLayer, applyBg, setUl } from './canvas.js';
 
-const serializeLayers = (ls) =>
-  ls.map((l) => ({
-    name: l.name,
-    vis: l.vis,
-    op: l.op,
-    blend: l.blend,
-    png: l.c.toDataURL(),
-  }));
+const serializeLayers = (ls) => {
+  const activeLayer = ls === state.layers ? state.layers[state.cur] : null;
+  return ls.map((l) => {
+    let png;
+    if (l === activeLayer && state.selFloat) {
+      const t = document.createElement('canvas');
+      t.width = state.W;
+      t.height = state.H;
+      const tx = t.getContext('2d');
+      tx.imageSmoothingEnabled = false;
+      tx.drawImage(l.c, 0, 0);
+      tx.drawImage(state.selFloat.canvas, state.selFloat.r.x1, state.selFloat.r.y1);
+      png = t.toDataURL();
+    } else {
+      png = l.c.toDataURL();
+    }
+    return {
+      name: l.name,
+      vis: l.vis,
+      op: l.op,
+      blend: l.blend,
+      png,
+    };
+  });
+};
 
 export function serializeProject() {
   return {

@@ -64,8 +64,15 @@ export function renderLayerThumbs() {
     if (i === 'all') {
       comp(x, state.layers);
     } else {
-      const l = state.layers[+i];
-      if (l) x.drawImage(l.c, 0, 0);
+      const idx = +i;
+      const l = state.layers[idx];
+      if (l) {
+        x.imageSmoothingEnabled = false;
+        x.drawImage(l.c, 0, 0);
+        if (idx === state.cur && state.selFloat) {
+          x.drawImage(state.selFloat.canvas, state.selFloat.r.x1, state.selFloat.r.y1);
+        }
+      }
     }
   });
 }

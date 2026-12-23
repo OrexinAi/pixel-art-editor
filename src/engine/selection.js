@@ -75,17 +75,12 @@ export function drawSr() {
   d.style.height = ((state.sr.y2 - state.sr.y1 + 1) / state.H) * 100 + '%';
 }
 
-function renderFloat() {
-  if (!state.selFloat) return;
-  const layer = state.layers[state.cur];
-  if (!layer) return;
-  const x = layer.x;
-  x.putImageData(state.selFloat.base, 0, 0);
-  x.imageSmoothingEnabled = false;
-  x.drawImage(state.selFloat.canvas, state.selFloat.r.x1, state.selFloat.r.y1);
-  hooks.render();
-}
-
+/**
+ * Lifts pixels inside state.sr off the active layer ONCE into state.selFloat.
+ * While floating, the active layer itself holds the clean untouched base,
+ * and comp() renders state.selFloat.canvas on top via pure drawImage —
+ * completely eliminating per-frame putImageData flicker or pixel loss.
+ */
 function liftSelection() {
   if (state.selFloat || !state.sr) return;
   const layer = state.layers[state.cur];
@@ -94,7 +89,6 @@ function liftSelection() {
   const r = { ...state.sr };
   const canvas = grab(r);
 
-  // Clear the lifted rectangle from the layer to build the untouched base
   const x = layer.x;
   const cx1 = Math.max(0, r.x1);
   const cy1 = Math.max(0, r.y1);
@@ -103,21 +97,28 @@ function liftSelection() {
   if (cx1 <= cx2 && cy1 <= cy2) {
     x.clearRect(cx1, cy1, cx2 - cx1 + 1, cy2 - cy1 + 1);
   }
-  const base = x.getImageData(0, 0, state.W, state.H);
 
-  state.selFloat = { base, canvas, r };
-  renderFloat();
+  state.selFloat = { canvas, r };
+  hooks.render();
 }
 
+/**
+ * Bakes state.selFloat back into the active layer once and clears floating state.
+ */
 export function commitSelection() {
   if (!state.selFloat) return;
-  // Layer already contains base + floating pixels
+  const layer = state.layers[state.cur];
+  if (layer) {
+    layer.x.imageSmoothingEnabled = false;
+    layer.x.drawImage(state.selFloat.canvas, state.selFloat.r.x1, state.selFloat.r.y1);
+  }
   state.selFloat = null;
+  hooks.render();
   drawSr();
 }
 
 export function clearSelectionState() {
-  state.selFloat = null;
+  commitSelection();
   state.sr = null;
   state.sm = null;
   state.sd = null;
@@ -129,8 +130,10 @@ export function selDown(c) {
     liftSelection();
     state.sm = 'move';
     state.sd = {
-      c,
+      c: { x: c.x, y: c.y },
       startR: { ...state.selFloat.r },
+      lastDx: 0,
+      lastDy: 0,
       moved: false,
     };
     drawSr();
@@ -138,7 +141,7 @@ export function selDown(c) {
     commitSelection();
     if (c.x >= 0 && c.y >= 0 && c.x < state.W && c.y < state.H) {
       state.sm = 'new';
-      state.sd = { c };
+      state.sd = { c: { x: c.x, y: c.y }, lastX: c.x, lastY: c.y };
       state.sr = { x1: c.x, y1: c.y, x2: c.x, y2: c.y };
     } else {
       state.sr = null;
@@ -152,6 +155,9 @@ export function selDown(c) {
 export function selMove(p) {
   if (state.sm === 'new' && state.sd) {
     const c = clampCell(p);
+    if (c.x === state.sd.lastX && c.y === state.sd.lastY) return;
+    state.sd.lastX = c.x;
+    state.sd.lastY = c.y;
     const o = state.sd.c;
     state.sr = {
       x1: Math.min(o.x, c.x),
@@ -161,10 +167,13 @@ export function selMove(p) {
     };
     drawSr();
   } else if (state.sm === 'move' && state.sd && state.selFloat) {
-    const dx = p.x - state.sd.c.x;
-    const dy = p.y - state.sd.c.y;
-    const r = state.sd.startR;
+    const dx = Math.round(p.x - state.sd.c.x);
+    const dy = Math.round(p.y - state.sd.c.y);
+    if (dx === state.sd.lastDx && dy === state.sd.lastDy) return;
+    state.sd.lastDx = dx;
+    state.sd.lastDy = dy;
     state.sd.moved = Boolean(dx || dy);
+    const r = state.sd.startR;
     const nextR = {
       x1: r.x1 + dx,
       y1: r.y1 + dy,
@@ -173,7 +182,7 @@ export function selMove(p) {
     };
     state.selFloat.r = nextR;
     state.sr = { ...nextR };
-    renderFloat();
+    hooks.render();
     drawSr();
   }
 }
@@ -192,7 +201,7 @@ export function selCancel() {
   if (state.sm === 'move' && state.sd && state.selFloat) {
     state.selFloat.r = { ...state.sd.startR };
     state.sr = { ...state.sd.startR };
-    renderFloat();
+    hooks.render();
   }
   state.sm = null;
   state.sd = null;
@@ -212,7 +221,7 @@ export function nudgeSelection(dx, dy) {
   };
   state.selFloat.r = nextR;
   state.sr = { ...nextR };
-  renderFloat();
+  hooks.render();
   drawSr();
   hooks.push();
   return true;
@@ -237,7 +246,7 @@ export function flip(horizontal) {
     ctx.drawImage(src, 0, 0);
     ctx.restore();
     state.selFloat.canvas = c;
-    renderFloat();
+    hooks.render();
     hooks.push();
     return;
   }
@@ -272,7 +281,6 @@ export const selectionActions = {
     if (!state.sr) return;
     if (state.selFloat) {
       state.clip = cloneCanvas(state.selFloat.canvas);
-      state.layers[state.cur].x.putImageData(state.selFloat.base, 0, 0);
       state.selFloat = null;
       state.sr = null;
       hooks.render();
@@ -298,8 +306,6 @@ export const selectionActions = {
       return;
     }
     commitSelection();
-    const layer = state.layers[state.cur];
-    const base = layer.x.getImageData(0, 0, state.W, state.H);
     const x0 = state.sr ? state.sr.x1 : Math.max(0, Math.floor((state.W - state.clip.width) / 2));
     const y0 = state.sr ? state.sr.y1 : Math.max(0, Math.floor((state.H - state.clip.height) / 2));
     const r = {
@@ -309,9 +315,9 @@ export const selectionActions = {
       y2: y0 + state.clip.height - 1,
     };
     state.tool = 'sel';
-    state.selFloat = { base, canvas: cloneCanvas(state.clip), r };
+    state.selFloat = { canvas: cloneCanvas(state.clip), r };
     state.sr = { ...r };
-    renderFloat();
+    hooks.render();
     hooks.tools();
     drawSr();
     hooks.push();
@@ -320,7 +326,6 @@ export const selectionActions = {
   sd() {
     if (!state.sr) return;
     if (state.selFloat) {
-      state.layers[state.cur].x.putImageData(state.selFloat.base, 0, 0);
       state.selFloat = null;
       state.sr = null;
       hooks.render();

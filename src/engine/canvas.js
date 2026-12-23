@@ -15,11 +15,16 @@ export function mkLayer(name) {
 }
 
 export function comp(ctx, ls, alphaMul = 1) {
+  const activeLayer = ls === state.layers ? state.layers[state.cur] : null;
   for (const l of ls) {
     if (!l.vis) continue;
     ctx.globalAlpha = l.op * alphaMul;
     ctx.globalCompositeOperation = BLEND_OPS[l.blend] || 'source-over';
+    ctx.imageSmoothingEnabled = false;
     ctx.drawImage(l.c, 0, 0);
+    if (l === activeLayer && state.selFloat) {
+      ctx.drawImage(state.selFloat.canvas, state.selFloat.r.x1, state.selFloat.r.y1);
+    }
   }
   ctx.globalAlpha = 1;
   ctx.globalCompositeOperation = 'source-over';

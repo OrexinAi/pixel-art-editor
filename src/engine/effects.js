@@ -1,7 +1,9 @@
 import { $, N4, N8, TONE_PRESETS, hex2rgb, state, hooks } from '../state/store.js';
 import { comp, mkLayer, ulPix, framePixels } from './canvas.js';
+import { commitSelection } from './selection.js';
 
 export function applyColorReplace() {
+  commitSelection();
   const [a, b, c] = hex2rgb(state.rf);
   const [r, g, bb] = hex2rgb(state.rt);
   let n = 0;
@@ -31,6 +33,7 @@ export function applyColorReplace() {
 }
 
 export function applyOutline() {
+  commitSelection();
   const a = state.oa ? { ...state.oa } : { x1: 0, y1: 0, x2: state.W - 1, y2: state.H - 1 };
   a.x2 = Math.min(a.x2, state.W - 1);
   a.y2 = Math.min(a.y2, state.H - 1);
@@ -288,6 +291,7 @@ export function convertUnderlayToLayer() {
 }
 
 export function rotateAllCanvas(mode) {
+  commitSelection();
   hooks.stop();
   const ow = state.W;
   const oh = state.H;

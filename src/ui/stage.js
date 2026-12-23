@@ -96,7 +96,14 @@ export function bindStage() {
       return;
     }
 
-    stage.setPointerCapture(e.pointerId);
+    if (e.pointerType === 'mouse') {
+      ptrs.clear();
+    }
+    try {
+      stage.setPointerCapture(e.pointerId);
+    } catch {
+      // ignore if capture is unavailable
+    }
     ptrs.set(e.pointerId, rel(e));
 
     if (ptrs.size === 1) {
@@ -301,6 +308,19 @@ export function bindStage() {
   stage.addEventListener('pointerleave', () => {
     state.hoverCell = null;
     drawCursor();
+  });
+
+  window.addEventListener('blur', () => {
+    if (state.sm) selUp();
+    if (drawing) {
+      drawing = false;
+      quickErasing = false;
+      hooks.push();
+    }
+    panDrag = null;
+    ulDrag = null;
+    gesture = null;
+    ptrs.clear();
   });
 
   stage.addEventListener(

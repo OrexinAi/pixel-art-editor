@@ -1,14 +1,31 @@
 import { $, state, hooks, activeTab } from '../state/store.js';
 import { mkLayer } from './canvas.js';
 
-const snapLayers = (ls) =>
-  ls.map((l) => ({
-    name: l.name,
-    vis: l.vis,
-    op: l.op,
-    blend: l.blend,
-    d: l.x.getImageData(0, 0, state.W, state.H),
-  }));
+const snapLayers = (ls) => {
+  const activeLayer = ls === state.layers ? state.layers[state.cur] : null;
+  return ls.map((l) => {
+    let d;
+    if (l === activeLayer && state.selFloat) {
+      const t = document.createElement('canvas');
+      t.width = state.W;
+      t.height = state.H;
+      const tx = t.getContext('2d', { willReadFrequently: true });
+      tx.imageSmoothingEnabled = false;
+      tx.drawImage(l.c, 0, 0);
+      tx.drawImage(state.selFloat.canvas, state.selFloat.r.x1, state.selFloat.r.y1);
+      d = tx.getImageData(0, 0, state.W, state.H);
+    } else {
+      d = l.x.getImageData(0, 0, state.W, state.H);
+    }
+    return {
+      name: l.name,
+      vis: l.vis,
+      op: l.op,
+      blend: l.blend,
+      d,
+    };
+  });
+};
 
 const takeSnap = () => ({
   W: state.W,
@@ -38,6 +55,7 @@ export function updateHistoryButtons() {
 export function restoreSnap(s) {
   hooks.stop();
   state.selFloat = null;
+  state.sr = null;
   state.sm = null;
   state.sd = null;
   state.W = s.W;
