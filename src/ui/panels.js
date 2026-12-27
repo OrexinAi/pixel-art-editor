@@ -25,7 +25,7 @@ import {
   rotateAllCanvas,
 } from '../engine/effects.js';
 import { exportGif, exportSequencePng, exportSpriteSheet } from '../engine/export.js';
-import { newFrame, selectFrame } from '../engine/animation.js';
+import { deleteFrame, newFrame, selectFrame } from '../engine/animation.js';
 import { commitSelection, drawSr, selectionActions } from '../engine/selection.js';
 import {
   deleteSlot,
@@ -254,7 +254,7 @@ function renderAnimationPanel() {
       <div class="section-title">コマ操作 (${state.fi + 1} / ${state.fr.length})</div>
       <div class="btn-grid">
         <button data-a="fdup">複製</button>
-        <button data-a="fdel" ${state.fr.length <= 1 ? 'disabled' : ''}>削除</button>
+        <button data-a="fdel" class="danger-btn" ${state.fr.length <= 1 ? 'disabled' : ''}>コマ削除</button>
         <button data-a="fml" ${state.fi <= 0 ? 'disabled' : ''}>← 移動</button>
         <button data-a="fmr" ${state.fi >= state.fr.length - 1 ? 'disabled' : ''}>移動 →</button>
       </div>
@@ -963,10 +963,7 @@ export function bindSheetEvents() {
       renderSheet();
     },
     fdel() {
-      if (state.fr.length > 1) {
-        state.fr.splice(state.fi, 1);
-        selectFrame(Math.min(state.fi, state.fr.length - 1));
-        hooks.push();
+      if (deleteFrame(state.fi)) {
         renderSheet();
       }
     },
