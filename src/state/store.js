@@ -223,10 +223,20 @@ export const state = {
   clip: null,
 
   // Character presets
+  presetMode: 'standing',
   presetId: 'male_2',
   presetSize: 32,
   presetParts: {
     limbs: true,
+    body: true,
+    face: true,
+    clothes: true,
+    hair: true,
+  },
+  motionCharId: 'female_2',
+  motionType: 'angle',
+  motionAngleIdx: 2,
+  motionParts: {
     body: true,
     face: true,
     clothes: true,

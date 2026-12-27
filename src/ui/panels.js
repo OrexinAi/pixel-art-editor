@@ -39,7 +39,19 @@ import {
 } from '../engine/storage.js';
 import { pvPlay, pvRef } from './preview.js';
 import { ico } from './icons.js';
-import { PRESET_CHARACTERS, PRESET_PARTS, applyPreset, getPresetPartUrls } from '../data/presets.js';
+import {
+  MOTION_CHARACTERS,
+  MOTION_PARTS,
+  MOTION_TYPES,
+  PRESET_CHARACTERS,
+  PRESET_PARTS,
+  applyMotionPreset,
+  applyPreset,
+  getMotionChar,
+  getMotionFramePartUrls,
+  getMotionType,
+  getPresetPartUrls,
+} from '../data/presets.js';
 
 const SEL_BUTTONS = [
   ['sc', 'コピー'],
@@ -667,10 +679,138 @@ function renderSettingsPanel() {
   `;
 }
 
+function renderMotionPresetsPanel() {
+  const sz = state.presetSize;
+  const charInfo = getMotionChar(state.motionCharId);
+  const mInfo = getMotionType(state.motionType);
+  const availParts = MOTION_PARTS.filter((p) => charInfo.parts.includes(p.key));
+  const selectedCount = availParts.filter((p) => state.motionParts[p.key]).length;
+  const angleIdx = Math.max(0, Math.min(4, state.motionAngleIdx));
+
+  const frameTiles = Array.from({ length: mInfo.frames }, (_, fi) => {
+    const layers = getMotionFramePartUrls(charInfo.id, mInfo.id, fi, state.motionParts, sz);
+    const thumbHtml = layers.length
+      ? layers.map((item) => `<img src="${item.url}" alt="${esc(item.label)}" width="${sz}" height="${sz}" />`).join('')
+      : '';
+    const lbl = mInfo.id === 'angle' ? charInfo.angleLabels[fi] || `${fi + 1}` : `${fi + 1}コマ`;
+    if (mInfo.id === 'angle') {
+      return `
+        <button type="button" class="preset-frame-tile ${angleIdx === fi ? 'on' : ''}" data-a="mpre-ang" data-idx="${fi}">
+          <div class="preset-frame-thumb">${thumbHtml}</div>
+          <span class="preset-frame-label">${esc(lbl)}</span>
+        </button>`;
+    }
+    return `
+      <div class="preset-frame-tile">
+        <div class="preset-frame-thumb">${thumbHtml}</div>
+        <span class="preset-frame-label">${esc(lbl)}</span>
+      </div>`;
+  }).join('');
+
+  const curAngleName = charInfo.angleLabels[angleIdx] || '正面';
+
+  return `
+    <div class="panel-section">
+      <div class="section-title">女性キャラ・角度＆動きプリセット</div>
+      <p class="hint-text" style="margin-top:0">各角度（5方向）や歩行・走行・跳躍（4コマ）をパーツ別レイヤーで読み込めます。</p>
+      <div class="preset-grid">
+        ${MOTION_CHARACTERS.map((c) => {
+          const previewFi = mInfo.id === 'angle' ? c.defaultAngleIdx : 0;
+          const layers = getMotionFramePartUrls(c.id, mInfo.id, previewFi, state.motionParts, sz);
+          const previewHtml = layers.length
+            ? `<div class="preset-thumb-stack">${layers
+                .map((item) => `<img src="${item.url}" alt="${esc(c.name)} ${esc(item.label)}" width="${sz}" height="${sz}" />`)
+                .join('')}</div>`
+            : `<span class="preset-empty-label">パーツ未選択</span>`;
+          return `
+            <button type="button" class="preset-card ${charInfo.id === c.id ? 'on' : ''}" data-a="mpre-char" data-id="${c.id}">
+              <div class="preset-thumb-well">${previewHtml}</div>
+              <span class="preset-card-name">${esc(c.name)}</span>
+            </button>`;
+        }).join('')}
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <div class="section-title">モーション / 角度</div>
+      <div class="segmented">
+        ${MOTION_TYPES.map(
+          (m) =>
+            `<button type="button" data-a="mpre-type" data-mt="${m.id}" class="${mInfo.id === m.id ? 'studio-on' : ''}">${esc(m.label)}</button>`
+        ).join('')}
+      </div>
+      <div class="preset-frame-strip cols-${mInfo.frames}">
+        ${frameTiles}
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <div class="row" style="margin-bottom:6px">
+        <span class="row-label">サイズ</span>
+        <div class="segmented">
+          <button type="button" data-a="pre-sz" data-sz="32" class="${sz === 32 ? 'studio-on' : ''}">32×32</button>
+          <button type="button" data-a="pre-sz" data-sz="64" class="${sz === 64 ? 'studio-on' : ''}">64×64</button>
+        </div>
+      </div>
+      <div class="section-header-bar">
+        <div class="section-title">読み込むパーツ (${selectedCount}/${availParts.length})</div>
+        <div style="display:flex;gap:4px">
+          <button type="button" data-a="mpre-all" style="min-height:26px;padding:0 8px;font-size:11px">全選択</button>
+          <button type="button" data-a="mpre-base" style="min-height:26px;padding:0 8px;font-size:11px">素体のみ</button>
+        </div>
+      </div>
+      <div class="chip-row">
+        ${availParts
+          .map(
+            (p) =>
+              `<button type="button" class="preset-chip ${state.motionParts[p.key] ? 'on' : ''}" data-a="mpre-part" data-part="${p.key}">${state.motionParts[p.key] ? '✓ ' : ''}${p.label}</button>`
+          )
+          .join('')}
+      </div>
+      ${
+        mInfo.id === 'angle'
+          ? `
+        <div class="row" style="margin-top:8px">
+          <button type="button" data-a="mpre-new-one" class="on grow" ${selectedCount ? '' : 'disabled'}>「${esc(curAngleName)}」を新規 ${sz}×${sz} で開く</button>
+        </div>
+        <div class="row">
+          <button type="button" data-a="mpre-add-one" class="grow" ${selectedCount ? '' : 'disabled'}>今のキャンバスにレイヤー追加</button>
+        </div>
+        <div class="row">
+          <button type="button" data-a="mpre-new-all" class="grow" ${selectedCount ? '' : 'disabled'}>全5角度を新規5コマで開く (${sz}×${sz})</button>
+        </div>`
+          : `
+        <div class="row" style="margin-top:8px">
+          <button type="button" data-a="mpre-new-all" class="on grow" ${selectedCount ? '' : 'disabled'}>「${esc(mInfo.label)}」を新規 ${sz}×${sz} で開く（${mInfo.frames}コマ）</button>
+        </div>
+        <div class="row">
+          <button type="button" data-a="mpre-add-all" class="grow" ${selectedCount ? '' : 'disabled'}>今のキャンバスに${mInfo.frames}コマ追加 (${sz}×${sz})</button>
+        </div>`
+      }
+      <p class="hint-text">各コマごとに選択したパーツが別レイヤーで読み込まれるため、アニメ再生しながら服や髪だけ差し替え編集できます。</p>
+    </div>
+  `;
+}
+
 function renderPresetsPanel() {
+  const modeSwitcher = `
+    <div class="panel-section" style="padding-bottom:8px">
+      <div class="segmented">
+        <button type="button" data-a="pre-mode" data-mode="standing" class="${state.presetMode === 'standing' ? 'studio-on' : ''}">基本立ち絵</button>
+        <button type="button" data-a="pre-mode" data-mode="motion" class="${state.presetMode === 'motion' ? 'studio-on' : ''}">角度・モーション</button>
+      </div>
+    </div>
+  `;
+
+  if (state.presetMode === 'motion') {
+    return modeSwitcher + renderMotionPresetsPanel();
+  }
+
   const selectedCount = PRESET_PARTS.filter((p) => state.presetParts[p.key]).length;
   const sz = state.presetSize;
-  return `
+  return (
+    modeSwitcher +
+    `
     <div class="panel-section">
       <div class="section-title">プリセットイラスト（32×32 / 64×64）</div>
       <p class="hint-text" style="margin-top:0">男女×2頭身/6頭身の4種をベースに、チェックしたパーツだけをプレビュー＆レイヤー分けで読み込めます。</p>
@@ -722,7 +862,8 @@ function renderPresetsPanel() {
       </div>
       <p class="hint-text">読み込み後は「レイヤー」タブから身体・四肢・顔・服・髪を個別に編集・色置換・表示切替できます。</p>
     </div>
-  `;
+  `
+  );
 }
 
 export function positionMobileSheet() {
@@ -1374,6 +1515,11 @@ export function bindSheetEvents() {
     const i = +b.dataset.i;
     const l = state.layers[state.cur];
 
+    if (a === 'pre-mode') {
+      state.presetMode = b.dataset.mode === 'motion' ? 'motion' : 'standing';
+      renderSheet();
+      return;
+    }
     if (a === 'pre-char') {
       state.presetId = b.dataset.id;
       renderSheet();
@@ -1410,6 +1556,87 @@ export function bindSheetEvents() {
     }
     if (a === 'pre-add') {
       await applyPreset(state.presetId, state.presetParts, 'append', state.presetSize);
+      return;
+    }
+    if (a === 'mpre-char') {
+      state.motionCharId = b.dataset.id;
+      const c = getMotionChar(state.motionCharId);
+      state.motionAngleIdx = c.defaultAngleIdx;
+      renderSheet();
+      return;
+    }
+    if (a === 'mpre-type') {
+      state.motionType = b.dataset.mt;
+      renderSheet();
+      return;
+    }
+    if (a === 'mpre-ang') {
+      state.motionAngleIdx = +b.dataset.idx || 0;
+      renderSheet();
+      return;
+    }
+    if (a === 'mpre-part') {
+      const pk = b.dataset.part;
+      state.motionParts[pk] = !state.motionParts[pk];
+      renderSheet();
+      return;
+    }
+    if (a === 'mpre-all') {
+      MOTION_PARTS.forEach((p) => {
+        state.motionParts[p.key] = true;
+      });
+      renderSheet();
+      return;
+    }
+    if (a === 'mpre-base') {
+      MOTION_PARTS.forEach((p) => {
+        state.motionParts[p.key] = p.key === 'body';
+      });
+      renderSheet();
+      return;
+    }
+    if (a === 'mpre-new-one') {
+      await applyMotionPreset(
+        state.motionCharId,
+        state.motionType,
+        state.motionParts,
+        'new',
+        state.presetSize,
+        state.motionAngleIdx
+      );
+      return;
+    }
+    if (a === 'mpre-add-one') {
+      await applyMotionPreset(
+        state.motionCharId,
+        state.motionType,
+        state.motionParts,
+        'append',
+        state.presetSize,
+        state.motionAngleIdx
+      );
+      return;
+    }
+    if (a === 'mpre-new-all') {
+      await applyMotionPreset(
+        state.motionCharId,
+        state.motionType,
+        state.motionParts,
+        'new',
+        state.presetSize,
+        null
+      );
+      return;
+    }
+    if (a === 'mpre-add-all') {
+      await applyMotionPreset(
+        state.motionCharId,
+        state.motionType,
+        state.motionParts,
+        'append',
+        state.presetSize,
+        null
+      );
       return;
     }
     if (a === 'cswap') {
