@@ -224,6 +224,7 @@ export const state = {
 
   // Character presets
   presetId: 'male_2',
+  presetSize: 32,
   presetParts: {
     limbs: true,
     body: true,

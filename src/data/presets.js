@@ -66,11 +66,15 @@ function loadImage(src) {
  * Loads selected preset parts as individual layers.
  * @param {string} charId - Preset character ID (male_2, female_2, male_6, female_6)
  * @param {Record<string, boolean>} selectedParts - Map of part key -> enabled
- * @param {'new'|'append'} mode - 'new' creates a fresh 64x64 project; 'append' adds layers to current frame
+ * @param {'new'|'append'} mode - 'new' creates a fresh project of targetSize; 'append' adds layers to current frame
+ * @param {32|64} targetSize - Preset pixel resolution (32 or 64)
  */
-export async function applyPreset(charId, selectedParts, mode = 'new') {
+export async function applyPreset(charId, selectedParts, mode = 'new', targetSize = 64) {
   const charInfo = PRESET_CHARACTERS.find((c) => c.id === charId);
   if (!charInfo) return false;
+
+  const size = targetSize === 32 ? 32 : 64;
+  const suffix = size === 32 ? '_32' : '';
 
   const activeParts = PRESET_PARTS.filter((p) => selectedParts[p.key]);
   if (!activeParts.length) {
@@ -83,7 +87,7 @@ export async function applyPreset(charId, selectedParts, mode = 'new') {
     loaded = await Promise.all(
       activeParts.map(async (p) => ({
         ...p,
-        img: await loadImage(presetAssetUrl(`${charId}_${p.key}.png`)),
+        img: await loadImage(presetAssetUrl(`${charId}_${p.key}${suffix}.png`)),
       }))
     );
   } catch {
@@ -95,8 +99,8 @@ export async function applyPreset(charId, selectedParts, mode = 'new') {
 
   if (mode === 'new') {
     clearSelectionState();
-    state.W = PRESET_CANVAS_SIZE;
-    state.H = PRESET_CANVAS_SIZE;
+    state.W = size;
+    state.H = size;
     state.ul = null;
     state.ulc = null;
     state.oa = null;
@@ -119,14 +123,14 @@ export async function applyPreset(charId, selectedParts, mode = 'new') {
     hooks.tl();
     hooks.push();
     hooks.sheet();
-    hooks.toast(`${charInfo.name} を${newLayers.length}レイヤーで開きました`);
+    hooks.toast(`${charInfo.name}（${size}×${size}）を${newLayers.length}レイヤーで開きました`);
     return true;
   }
 
   // mode === 'append': add selected parts as new layers centered on the current canvas
   commitSelection();
-  const ox = Math.floor((state.W - PRESET_CANVAS_SIZE) / 2);
-  const oy = Math.floor((state.H - PRESET_CANVAS_SIZE) / 2);
+  const ox = Math.floor((state.W - size) / 2);
+  const oy = Math.floor((state.H - size) / 2);
 
   let insertAt = state.cur + 1;
   for (const item of loaded) {
@@ -141,6 +145,6 @@ export async function applyPreset(charId, selectedParts, mode = 'new') {
   render();
   hooks.push();
   hooks.sheet();
-  hooks.toast(`${charInfo.name} の${loaded.length}パーツをレイヤー追加しました`);
+  hooks.toast(`${charInfo.name}（${size}×${size}）の${loaded.length}パーツをレイヤー追加しました`);
   return true;
 }

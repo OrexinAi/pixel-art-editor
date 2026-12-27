@@ -669,9 +669,10 @@ function renderSettingsPanel() {
 
 function renderPresetsPanel() {
   const selectedCount = PRESET_PARTS.filter((p) => state.presetParts[p.key]).length;
+  const sz = state.presetSize;
   return `
     <div class="panel-section">
-      <div class="section-title">プリセットイラスト（64×64）</div>
+      <div class="section-title">プリセットイラスト（32×32 / 64×64）</div>
       <p class="hint-text" style="margin-top:0">男女×2頭身/6頭身の4種をベースに、パーツ別のレイヤー構成で読み込めます。</p>
       <div class="preset-grid">
         ${PRESET_CHARACTERS.map(
@@ -687,6 +688,13 @@ function renderPresetsPanel() {
     </div>
 
     <div class="panel-section">
+      <div class="row" style="margin-bottom:6px">
+        <span class="row-label">サイズ</span>
+        <div class="segmented">
+          <button type="button" data-a="pre-sz" data-sz="32" class="${sz === 32 ? 'studio-on' : ''}">32×32</button>
+          <button type="button" data-a="pre-sz" data-sz="64" class="${sz === 64 ? 'studio-on' : ''}">64×64</button>
+        </div>
+      </div>
       <div class="section-header-bar">
         <div class="section-title">読み込むパーツ (${selectedCount}/5)</div>
         <div style="display:flex;gap:4px">
@@ -701,10 +709,10 @@ function renderPresetsPanel() {
         ).join('')}
       </div>
       <div class="row" style="margin-top:8px">
-        <button type="button" data-a="pre-new" class="on grow" ${selectedCount ? '' : 'disabled'}>新規 64×64 で開く</button>
+        <button type="button" data-a="pre-new" class="on grow" ${selectedCount ? '' : 'disabled'}>新規 ${sz}×${sz} で開く</button>
       </div>
       <div class="row">
-        <button type="button" data-a="pre-add" class="grow" ${selectedCount ? '' : 'disabled'}>今のキャンバスにレイヤー追加</button>
+        <button type="button" data-a="pre-add" class="grow" ${selectedCount ? '' : 'disabled'}>今のキャンバスにレイヤー追加 (${sz}×${sz})</button>
       </div>
       <p class="hint-text">読み込み後は「レイヤー」タブから身体・四肢・顔・服・髪を個別に編集・色置換・表示切替できます。</p>
     </div>
@@ -1385,12 +1393,17 @@ export function bindSheetEvents() {
       renderSheet();
       return;
     }
+    if (a === 'pre-sz') {
+      state.presetSize = +b.dataset.sz === 32 ? 32 : 64;
+      renderSheet();
+      return;
+    }
     if (a === 'pre-new') {
-      await applyPreset(state.presetId, state.presetParts, 'new');
+      await applyPreset(state.presetId, state.presetParts, 'new', state.presetSize);
       return;
     }
     if (a === 'pre-add') {
-      await applyPreset(state.presetId, state.presetParts, 'append');
+      await applyPreset(state.presetId, state.presetParts, 'append', state.presetSize);
       return;
     }
     if (a === 'cswap') {
