@@ -222,6 +222,16 @@ export const state = {
   selFloat: null,
   clip: null,
 
+  // Character presets
+  presetId: 'male_2',
+  presetParts: {
+    limbs: true,
+    body: true,
+    face: true,
+    clothes: true,
+    hair: true,
+  },
+
   // Preview window
   pvHide: false,
   pvS: 0,

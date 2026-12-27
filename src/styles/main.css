@@ -1517,7 +1517,7 @@ kbd {
   .inspector-tabs {
     order: 1;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 4px;
     padding: 8px 10px;
     border-bottom: 1px solid var(--border);
@@ -2015,4 +2015,63 @@ kbd {
   padding: 0 10px;
   font-size: 12px;
   font-weight: 700;
+}
+
+/* Character Presets Grid */
+.preset-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.preset-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.preset-card:hover:not(:disabled) {
+  background: var(--surface-3);
+  border-color: var(--border-strong);
+}
+
+.preset-card.on,
+.preset-card.on:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--studio) 12%, var(--surface-2));
+  border-color: var(--studio);
+  color: var(--text);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--studio) 45%, transparent);
+}
+
+.preset-thumb-well {
+  width: 100%;
+  aspect-ratio: 1;
+  max-height: 112px;
+  border-radius: var(--radius-sm);
+  background: repeating-conic-gradient(var(--checker-a) 0 25%, var(--checker-b) 0 50%) 0 0 / 10px 10px;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.preset-thumb-well img {
+  width: 96px;
+  height: 96px;
+  image-rendering: pixelated;
+  object-fit: contain;
+  display: block;
+}
+
+.preset-card-name {
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
 }

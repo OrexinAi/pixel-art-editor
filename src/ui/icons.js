@@ -37,6 +37,7 @@ const ICONS = {
   lineShape: '<path d="M5 19L19 5"/>',
   rectShape: '<rect x="5" y="5" width="14" height="14" rx="1"/>',
   ellShape: '<circle cx="12" cy="12" r="7"/>',
+  pre: '<circle cx="12" cy="7.5" r="3.5"/><path d="M5.5 20a6.5 6.5 0 0113 0"/>',
 };
 
 export const ico = (name) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] || ''}</svg>`;

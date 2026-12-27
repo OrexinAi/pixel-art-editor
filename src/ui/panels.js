@@ -39,6 +39,7 @@ import {
 } from '../engine/storage.js';
 import { pvPlay, pvRef } from './preview.js';
 import { ico } from './icons.js';
+import { PRESET_CHARACTERS, PRESET_PARTS, applyPreset } from '../data/presets.js';
 
 const SEL_BUTTONS = [
   ['sc', 'コピー'],
@@ -666,6 +667,50 @@ function renderSettingsPanel() {
   `;
 }
 
+function renderPresetsPanel() {
+  const selectedCount = PRESET_PARTS.filter((p) => state.presetParts[p.key]).length;
+  return `
+    <div class="panel-section">
+      <div class="section-title">プリセットイラスト（64×64）</div>
+      <p class="hint-text" style="margin-top:0">男女×2頭身/6頭身の4種をベースに、パーツ別のレイヤー構成で読み込めます。</p>
+      <div class="preset-grid">
+        ${PRESET_CHARACTERS.map(
+          (c) => `
+          <button type="button" class="preset-card ${state.presetId === c.id ? 'on' : ''}" data-a="pre-char" data-id="${c.id}">
+            <div class="preset-thumb-well">
+              <img src="${c.preview}" alt="${esc(c.name)}" width="64" height="64" />
+            </div>
+            <span class="preset-card-name">${esc(c.name)}</span>
+          </button>`
+        ).join('')}
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <div class="section-header-bar">
+        <div class="section-title">読み込むパーツ (${selectedCount}/5)</div>
+        <div style="display:flex;gap:4px">
+          <button type="button" data-a="pre-all" style="min-height:26px;padding:0 8px;font-size:11px">全選択</button>
+          <button type="button" data-a="pre-base" style="min-height:26px;padding:0 8px;font-size:11px">素体のみ</button>
+        </div>
+      </div>
+      <div class="chip-row">
+        ${PRESET_PARTS.map(
+          (p) =>
+            `<button type="button" class="preset-chip ${state.presetParts[p.key] ? 'on' : ''}" data-a="pre-part" data-part="${p.key}">${state.presetParts[p.key] ? '✓ ' : ''}${p.label}</button>`
+        ).join('')}
+      </div>
+      <div class="row" style="margin-top:8px">
+        <button type="button" data-a="pre-new" class="on grow" ${selectedCount ? '' : 'disabled'}>新規 64×64 で開く</button>
+      </div>
+      <div class="row">
+        <button type="button" data-a="pre-add" class="grow" ${selectedCount ? '' : 'disabled'}>今のキャンバスにレイヤー追加</button>
+      </div>
+      <p class="hint-text">読み込み後は「レイヤー」タブから身体・四肢・顔・服・髪を個別に編集・色置換・表示切替できます。</p>
+    </div>
+  `;
+}
+
 export function positionMobileSheet() {
   const sw = $('#sw');
   if (!sw) return;
@@ -698,6 +743,7 @@ export function renderSheet() {
 
   if (t === 'col') s.innerHTML = renderColorPanel();
   else if (t === 'lay') s.innerHTML = renderLayersPanel();
+  else if (t === 'pre') s.innerHTML = renderPresetsPanel();
   else if (t === 'anm') s.innerHTML = renderAnimationPanel();
   else if (t === 'ref') s.innerHTML = renderUnderlayPanel();
   else if (t === 'ol') s.innerHTML = renderOutlinePanel();
@@ -1314,6 +1360,39 @@ export function bindSheetEvents() {
     const i = +b.dataset.i;
     const l = state.layers[state.cur];
 
+    if (a === 'pre-char') {
+      state.presetId = b.dataset.id;
+      renderSheet();
+      return;
+    }
+    if (a === 'pre-part') {
+      const pk = b.dataset.part;
+      state.presetParts[pk] = !state.presetParts[pk];
+      renderSheet();
+      return;
+    }
+    if (a === 'pre-all') {
+      PRESET_PARTS.forEach((p) => {
+        state.presetParts[p.key] = true;
+      });
+      renderSheet();
+      return;
+    }
+    if (a === 'pre-base') {
+      PRESET_PARTS.forEach((p) => {
+        state.presetParts[p.key] = p.key === 'body' || p.key === 'limbs';
+      });
+      renderSheet();
+      return;
+    }
+    if (a === 'pre-new') {
+      await applyPreset(state.presetId, state.presetParts, 'new');
+      return;
+    }
+    if (a === 'pre-add') {
+      await applyPreset(state.presetId, state.presetParts, 'append');
+      return;
+    }
     if (a === 'cswap') {
       swapColors();
       hooks.tools();

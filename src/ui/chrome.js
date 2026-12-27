@@ -30,6 +30,7 @@ const TOOL_LIST = [
 const DESKTOP_TABS = [
   ['col', 'カラー'],
   ['lay', 'レイヤー'],
+  ['pre', 'プリセット'],
   ['anm', 'アニメ'],
   ['ref', '下敷き'],
   ['ol', '縁どり'],
@@ -41,6 +42,7 @@ const DESKTOP_TABS = [
 const MOBILE_TABS = [
   ['col', 'カラー'],
   ['lay', 'レイヤー'],
+  ['pre', 'プリセット'],
   ['anm', 'アニメ'],
   ['ref', '下敷き'],
   ['ol', '縁どり'],
