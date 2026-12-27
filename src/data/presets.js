@@ -25,6 +25,17 @@ function presetAssetUrl(filename) {
   return presetModules[`../assets/presets/${filename}`] || '';
 }
 
+export function getPresetPartUrls(charId, selectedParts, targetSize = 64) {
+  const suffix = targetSize === 32 ? '_32' : '';
+  return PRESET_PARTS.filter((p) => selectedParts[p.key])
+    .map((p) => ({
+      key: p.key,
+      label: p.label,
+      url: presetAssetUrl(`${charId}_${p.key}${suffix}.png`),
+    }))
+    .filter((item) => Boolean(item.url));
+}
+
 export const PRESET_CHARACTERS = [
   {
     id: 'male_2',

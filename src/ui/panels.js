@@ -39,7 +39,7 @@ import {
 } from '../engine/storage.js';
 import { pvPlay, pvRef } from './preview.js';
 import { ico } from './icons.js';
-import { PRESET_CHARACTERS, PRESET_PARTS, applyPreset } from '../data/presets.js';
+import { PRESET_CHARACTERS, PRESET_PARTS, applyPreset, getPresetPartUrls } from '../data/presets.js';
 
 const SEL_BUTTONS = [
   ['sc', 'コピー'],
@@ -673,17 +673,23 @@ function renderPresetsPanel() {
   return `
     <div class="panel-section">
       <div class="section-title">プリセットイラスト（32×32 / 64×64）</div>
-      <p class="hint-text" style="margin-top:0">男女×2頭身/6頭身の4種をベースに、パーツ別のレイヤー構成で読み込めます。</p>
+      <p class="hint-text" style="margin-top:0">男女×2頭身/6頭身の4種をベースに、チェックしたパーツだけをプレビュー＆レイヤー分けで読み込めます。</p>
       <div class="preset-grid">
-        ${PRESET_CHARACTERS.map(
-          (c) => `
+        ${PRESET_CHARACTERS.map((c) => {
+          const layers = getPresetPartUrls(c.id, state.presetParts, sz);
+          const previewHtml = layers.length
+            ? `<div class="preset-thumb-stack">${layers
+                .map((item) => `<img src="${item.url}" alt="${esc(c.name)} ${esc(item.label)}" width="${sz}" height="${sz}" />`)
+                .join('')}</div>`
+            : `<span class="preset-empty-label">パーツ未選択</span>`;
+          return `
           <button type="button" class="preset-card ${state.presetId === c.id ? 'on' : ''}" data-a="pre-char" data-id="${c.id}">
             <div class="preset-thumb-well">
-              <img src="${c.preview}" alt="${esc(c.name)}" width="64" height="64" />
+              ${previewHtml}
             </div>
             <span class="preset-card-name">${esc(c.name)}</span>
-          </button>`
-        ).join('')}
+          </button>`;
+        }).join('')}
       </div>
     </div>
 

@@ -2062,12 +2062,27 @@ kbd {
   overflow: hidden;
 }
 
-.preset-thumb-well img {
+.preset-thumb-stack {
+  position: relative;
   width: 96px;
   height: 96px;
+  flex: none;
+}
+
+.preset-thumb-stack img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   image-rendering: pixelated;
   object-fit: contain;
   display: block;
+  pointer-events: none;
+}
+
+.preset-empty-label {
+  font-size: 11px;
+  color: var(--text-muted);
 }
 
 .preset-card-name {
